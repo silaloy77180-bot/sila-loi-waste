@@ -291,7 +291,7 @@
             <div id="typeBreakdownCards" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
           </div>
 
-          <!-- ตารางสรุปยอดราคา (ย้าย รวมทั้งหมด (รายการ) มาไว้ช่องหน้าสุดหลังชื่อหมู่บ้าน) -->
+          <!-- ตารางสรุปยอดราคา (คอลัมน์ รวมทั้งหมด (รายการ) อยู่ช่องหน้าสุดต่อจากชื่อหมู่บ้าน) -->
           <div class="tech-card p-6 rounded-2xl">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
               <div>
@@ -1189,6 +1189,8 @@
             ? '<span class="px-2.5 py-1 rounded-full text-xs bg-rose-500/20 text-rose-300 border border-rose-500/40">ยกเลิก</span>'
             : '<span class="px-2.5 py-1 rounded-full text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">ปกติ</span>';
 
+          const safeItem = JSON.stringify(r).replace(/'/g, "&#39;");
+
           return `
             <tr class="hover:bg-slate-900/70 transition ${isCanceled ? 'opacity-60' : ''}">
               <td class="p-3 text-slate-400">${startIdx + i + 1}</td>
@@ -1205,14 +1207,17 @@
               <td class="p-3 text-right font-bold text-emerald-400">฿${Number(r.amount || 0).toLocaleString()}</td>
               <td class="p-3 text-center">${statusBadge}</td>
               <td class="p-3 text-center whitespace-nowrap space-x-1">
-                <button type="button" onclick='openEditModal(${JSON.stringify(r).replace(/'/g, "&#39;")})' class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs cursor-pointer" title="แก้ไข">
+                <button type="button" onclick='openEditModal(${safeItem})' class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs cursor-pointer" title="แก้ไข">
                   <i class="fa-solid fa-pen"></i>
                 </button>
                 ${!isCanceled ? `
-                  <button type="button" onclick='openCancelModal(${JSON.stringify(r).replace(/'/g, "&#39;")})' class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 text-xs cursor-pointer" title="ยกเลิก">
+                  <button type="button" onclick='openCancelModal(${safeItem})' class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 text-xs cursor-pointer" title="ยกเลิก">
                     <i class="fa-solid fa-ban"></i>
                   </button>
                 ` : ''}
+                <button type="button" onclick='deleteRecord(${safeItem})' class="px-2.5 py-1 rounded-lg bg-slate-700/70 hover:bg-red-900/80 text-slate-300 hover:text-red-200 border border-slate-600 text-xs cursor-pointer" title="ลบถาวร">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
               </td>
             </tr>
           `;
@@ -1274,7 +1279,7 @@
       tbody.innerHTML = allLogs.map(log => `
         <tr class="hover:bg-slate-900/60">
           <td class="p-3 whitespace-nowrap text-slate-300">${log.timestamp}</td>
-          <td class="p-3 whitespace-nowrap font-semibold ${log.actionType.includes('ยกเลิก') ? 'text-rose-400' : 'text-amber-300'}">${log.actionType}</td>
+          <td class="p-3 whitespace-nowrap font-semibold ${log.actionType.includes('ยกเลิก') ? 'text-rose-400' : (log.actionType.includes('ลบ') ? 'text-red-400' : 'text-amber-300')}">${log.actionType}</td>
           <td class="p-3 whitespace-nowrap">${log.village}</td>
           <td class="p-3 whitespace-nowrap font-mono text-emerald-300">${log.binId}</td>
           <td class="p-3 whitespace-nowrap">${log.houseNo}</td>
@@ -1283,7 +1288,7 @@
           <td class="p-3 whitespace-nowrap text-cyan-300">${log.admin}</td>
           <td class="p-3 whitespace-nowrap text-slate-400">${log.cancelDate}</td>
           <td class="p-3 text-center">
-            <button type="button" onclick='deleteHistoryLog(${JSON.stringify(log).replace(/'/g, "&#39;")})' class="px-2.5 py-1 rounded-lg bg-red-950/60 hover:bg-red-900 text-red-300 border border-red-800/60 text-xs cursor-pointer">
+            <button type="button" onclick='deleteHistoryLog(${JSON.stringify(log).replace(/'/g, "&#39;")})' class="px-2.5 py-1 rounded-lg bg-red-950/60 hover:bg-red-900 text-red-300 border border-red-800/60 text-xs cursor-pointer" title="ลบประวัติ">
               <i class="fa-solid fa-trash"></i>
             </button>
           </td>
@@ -1506,6 +1511,34 @@
         btn.textContent = "ยืนยันยกเลิก";
       }
     });
+
+    async function deleteRecord(r) {
+      if (!confirm(`ต้องการลบรายการของ "${r.fullName}" (บ้านเลขที่ ${r.houseNo} ${r.villageFull}) ออกจากชีสถาวรใช่หรือไม่?`)) return;
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "delete",
+            rowNumber: Number(r.rowNumber),
+            sheetName: r.sheetName,
+            village: r.villageFull,
+            binId: r.binId,
+            houseNo: r.houseNo,
+            fullName: r.fullName,
+            reason: "ลบรายการจากหน้าเว็บ",
+            adminRole: document.getElementById("currentRoleDisplay").textContent
+          })
+        });
+        const json = await res.json();
+        if (json.status === "success") {
+          await loadData(true);
+        } else {
+          alert("ลบไม่สำเร็จ: " + (json.message || ""));
+        }
+      } catch (err) {
+        alert("เกิดข้อผิดพลาด: " + err.message);
+      }
+    }
 
     async function deleteHistoryLog(log) {
       if (!confirm(`ต้องการลบประวัติของ "${log.fullName}" ออกจากตารางประวัติหรือไม่?`)) return;
