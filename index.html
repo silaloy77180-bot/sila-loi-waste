@@ -63,8 +63,8 @@
         <div>
           <label class="block text-sm font-medium mb-1.5 text-slate-300">เลือกสิทธิ์ผู้ใช้งาน *</label>
           <select id="adminRole" class="w-full border border-slate-700 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-900 text-white">
-            <option value="Admin 1">Admin 1</option>
-            <option value="Admin 2">Admin 2</option>
+            <option value="ระบบฉัน">ระบบฉัน</option>
+            <option value="ระบบเธอ">ระบบเธอ</option>
           </select>
         </div>
 
@@ -124,7 +124,7 @@
           <div class="bg-emerald-500/20 text-emerald-400 p-2 rounded-lg border border-emerald-500/30"><i class="fa-solid fa-shield-halved"></i></div>
           <div class="overflow-hidden">
             <p class="text-[10px] text-slate-400 uppercase font-semibold">สิทธิ์ที่เข้าใช้งาน</p>
-            <p id="currentRoleDisplay" class="text-xs font-bold text-emerald-400 truncate">Admin 1</p>
+            <p id="currentRoleDisplay" class="text-xs font-bold text-emerald-400 truncate">ระบบฉัน</p>
           </div>
         </div>
         <button type="button" onclick="logout()" class="w-full bg-red-950/40 hover:bg-red-900/60 text-red-400 px-4 py-2.5 rounded-xl text-xs font-semibold transition border border-red-800/50 flex items-center justify-center gap-2">
@@ -763,7 +763,11 @@
       { num: "9", name: "หมู่ 9 บ้านเขาน้อยห้วยตามา" }
     ];
 
-    const VALID_PASSWORDS = ["1234", "silaloy", "admin", "77180"];
+    const ROLE_PASSWORDS = {
+      "ระบบฉัน": "032684111",
+      "ระบบเธอ": "032684112"
+    };
+
     let allRecords = [];
     let allLogs = [];
     let currentPage = 1;
@@ -786,8 +790,9 @@
       const role = document.getElementById("adminRole").value;
       const pass = document.getElementById("adminPassword").value.trim();
       const errBox = document.getElementById("loginError");
+      const expectedPass = ROLE_PASSWORDS[role];
 
-      if (!pass || !VALID_PASSWORDS.includes(pass)) {
+      if (!pass || pass !== expectedPass) {
         errBox.classList.remove("hidden");
         return;
       }
@@ -809,7 +814,8 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       const savedRole = sessionStorage.getItem("silaloy_admin_role");
-      if (savedRole) {
+      if (savedRole && ROLE_PASSWORDS[savedRole]) {
+        document.getElementById("adminRole").value = savedRole;
         document.getElementById("currentRoleDisplay").textContent = savedRole;
         document.getElementById("loginOverlay").classList.add("hidden");
         document.getElementById("mainAppContent").classList.remove("hidden");
@@ -967,7 +973,6 @@
       document.getElementById("badgeNoBin").textContent = totalNoBin.toLocaleString();
       document.getElementById("badgeSharedBin").textContent = sharedRecordsCount.toLocaleString();
 
-      // การ์ดแยกปีถัง
       const binCardsEl = document.getElementById("binBreakdownCards");
       let binCardsHtml = `
         <button type="button" onclick="openSourceModal('NO_BIN')" class="bg-slate-900/90 hover:border-amber-500/60 border border-slate-800 p-3.5 rounded-xl text-left cursor-pointer">
@@ -991,7 +996,6 @@
       `;
       binCardsEl.innerHTML = binCardsHtml;
 
-      // รายการถังร่วม
       const sharedListEl = document.getElementById("sharedBinGroupsList");
       if (sharedBinGroups.length === 0) {
         sharedListEl.innerHTML = '<div class="text-slate-400">ไม่มีข้อมูลถังร่วม</div>';
@@ -1007,7 +1011,6 @@
         }).join("");
       }
 
-      // การ์ดแยกประเภทผู้ลงทะเบียน
       const typeCategories = [
         "ครัวเรือน",
         "บริษัท/สำนักงาน/โรงงาน",
@@ -1035,7 +1038,6 @@
         `;
       }).join("");
 
-      // ตารางสรุปรายหมู่บ้าน (ช่อง "รวมทั้งหมด (รายการ)" อยู่ช่องหน้าสุดต่อจากชื่อหมู่บ้าน)
       const tbody = document.getElementById("dashboardVillageSummaryBody");
       let sumAllItems = 0, sumAllHouse = 0, sumAllEst = 0, sumAllNoBin = 0, sumAllShared = 0, sumAllBins = 0, sumAllMoney = 0;
 
@@ -1095,7 +1097,6 @@
       `;
       tbody.innerHTML = rowsHtml + totalRowHtml;
 
-      // กราฟแท่งรายหมู่บ้าน
       const chartContainer = document.getElementById("verticalBarChartContainer");
       const vCounts = VILLAGES.map(v => activeRecords.filter(r => String(r.villageNum) === v.num).length);
       const maxCount = Math.max(...vCounts, 1);
@@ -1112,7 +1113,6 @@
         `;
       }).join("");
 
-      // สัดส่วนครัวเรือน vs สถานประกอบการ
       const totalAct = activeRecords.length || 1;
       const pctH = Math.round((households.length / totalAct) * 100);
       const pctE = activeRecords.length > 0 ? (100 - pctH) : 0;
@@ -1121,7 +1121,6 @@
       document.getElementById("pctEstablishments").textContent = pctE + "% (" + establishments.length.toLocaleString() + " แห่ง)";
       document.getElementById("barEstablishments").style.width = pctE + "%";
 
-      // สรุปตามอัตราค่าบริการ
       const priceMap = {};
       activeRecords.forEach(r => {
         const amt = Number(r.amount || 0);
