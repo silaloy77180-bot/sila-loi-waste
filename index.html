@@ -740,7 +740,7 @@
         })) : [];
         appData.logs = Array.isArray(data.logs) ? data.logs : [];
         if (statusText) {
-          statusText.textContent = "ONLINE";
+          statusText.textContent = "ONLINE • SYNCED";
           statusText.classList.remove("text-amber-400");
           statusText.classList.add("text-emerald-400");
         }
@@ -1088,7 +1088,7 @@
           <td class="p-3.5 whitespace-nowrap text-xs text-rose-300">${escapeHtml(l.cancelDate || "-")}</td>
           <td class="p-3.5 text-center whitespace-nowrap">
             <button type="button" onclick="deleteHistoryLog(${l.originalIndex})" class="px-2.5 py-1 rounded-lg text-xs bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 cursor-pointer">
-              ลบ
+              <i class="fa-solid fa-trash-can"></i>
             </button>
           </td>
         </tr>
