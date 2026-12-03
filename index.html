@@ -208,19 +208,19 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             <button type="button" onclick="openSourceModal('ALL_ACTIVE')" class="tech-card p-4 rounded-2xl text-left cursor-pointer">
-              <p class="text-xs font-semibold text-slate-400">รวมค่าเก็บขน (ยกเว้นยกเลิก)</p>
+              <p class="text-xs font-semibold text-slate-400">รวมค่าเก็บขน (คอลัมน์ K • ยกเว้นยกเลิก)</p>
               <h3 id="sumCollectionFee" class="text-xl font-bold text-white mt-1">฿0</h3>
               <p class="text-[11px] text-emerald-400 mt-1">คลิกดูรายละเอียดทุกรายการ →</p>
             </button>
 
             <button type="button" onclick="openSourceModal('ALL_ACTIVE')" class="tech-card p-4 rounded-2xl text-left cursor-pointer">
-              <p class="text-xs font-semibold text-slate-400">รวมค่ากำจัด (ยกเว้นยกเลิก)</p>
+              <p class="text-xs font-semibold text-slate-400">รวมค่ากำจัด (คอลัมน์ L • ยกเว้นยกเลิก)</p>
               <h3 id="sumDisposalFee" class="text-xl font-bold text-cyan-300 mt-1">฿0</h3>
               <p class="text-[11px] text-cyan-400 mt-1">คลิกดูรายละเอียดทุกรายการ →</p>
             </button>
 
             <button type="button" onclick="openSourceModal('HAS_DISCOUNT')" class="tech-card p-4 rounded-2xl text-left cursor-pointer">
-              <p class="text-xs font-semibold text-slate-400">รวมส่วนลดการคัดแยกขยะ</p>
+              <p class="text-xs font-semibold text-slate-400">รวมส่วนลดการคัดแยกขยะ (คอลัมน์ M)</p>
               <h3 id="sumSortDiscount" class="text-xl font-bold text-lime-300 mt-1">฿0</h3>
               <p class="text-[11px] text-lime-400 mt-1">คลิกดูรายชื่อที่ได้ส่วนลด →</p>
             </button>
@@ -291,13 +291,14 @@
             <div id="typeBreakdownCards" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
           </div>
 
+          <!-- ตารางสรุปยอดราคา -->
           <div class="tech-card p-6 rounded-2xl">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
               <div>
                 <h3 class="font-bold text-white text-base">
                   <i class="fa-solid fa-table text-emerald-400 mr-2"></i> สรุปยอดราคา และแยกจำนวนครัวเรือนกับสถานประกอบการ (รายหมู่)
                 </h3>
-                <p class="text-xs text-slate-400">คำนวณเฉพาะผู้ลงทะเบียนสถานะปกติ (ยกเว้นรายการที่ยกเลิก) — ผลรวมถังนับรวมรายการที่ไม่มีเลขถังด้วย</p>
+                <p class="text-xs text-slate-400">คำนวณเฉพาะผู้ลงทะเบียนสถานะปกติ (ยกเว้นรายการที่ยกเลิก) — แยกค่าเก็บขน / ค่ากำจัด / ส่วนลด / รวมทั้งสิ้น</p>
               </div>
             </div>
             <div class="overflow-x-auto rounded-xl border border-slate-800">
@@ -305,12 +306,12 @@
                 <thead>
                   <tr class="bg-slate-900 text-slate-300 text-xs uppercase tracking-wider border-b border-slate-800">
                     <th class="p-3.5 font-semibold">หมู่ที่ / หมู่บ้าน</th>
+                    <th class="p-3.5 font-semibold text-center text-emerald-300">รวมทั้งหมด (รายการ)</th>
                     <th class="p-3.5 font-semibold text-center">ครัวเรือน (ราย)</th>
                     <th class="p-3.5 font-semibold text-center">สถานประกอบการ (แห่ง)</th>
-                    <th class="p-3.5 font-semibold text-center">ไม่มีเลขถัง</th>
-                    <th class="p-3.5 font-semibold text-center">ถังร่วม (กลุ่ม)</th>
-                    <th class="p-3.5 font-semibold text-center">ผลรวมถังทั้งหมด (ใบ)</th>
-                    <th class="p-3.5 font-semibold text-center">รวมทั้งหมด (รายการ)</th>
+                    <th class="p-3.5 font-semibold text-right">รวมค่าเก็บขน</th>
+                    <th class="p-3.5 font-semibold text-right">รวมค่ากำจัด</th>
+                    <th class="p-3.5 font-semibold text-right">รวมส่วนลด</th>
                     <th class="p-3.5 font-semibold text-right">รวมทั้งสิ้น (บาท)</th>
                   </tr>
                 </thead>
@@ -504,20 +505,23 @@
               <table class="w-full text-left border-collapse">
                 <thead>
                   <tr class="bg-slate-900 text-slate-300 text-xs uppercase tracking-wider border-b border-slate-800">
-                    <th class="p-3.5 font-semibold text-center w-16">ลำดับ</th>
+                    <th class="p-3.5 font-semibold text-center w-14">ลำดับ</th>
                     <th class="p-3.5 font-semibold">วันลงทะเบียน</th>
                     <th class="p-3.5 font-semibold">เลขถัง</th>
                     <th class="p-3.5 font-semibold">ชื่อ - นามสกุล</th>
                     <th class="p-3.5 font-semibold">บ้านเลขที่</th>
                     <th class="p-3.5 font-semibold">หมู่ที่</th>
                     <th class="p-3.5 font-semibold">ประเภท</th>
+                    <th class="p-3.5 font-semibold text-right">ค่าเก็บขน</th>
+                    <th class="p-3.5 font-semibold text-right">ค่ากำจัด</th>
+                    <th class="p-3.5 font-semibold text-right">ส่วนลด</th>
                     <th class="p-3.5 font-semibold text-right">รวมทั้งสิ้น</th>
                     <th class="p-3.5 font-semibold text-center">สถานะ</th>
                     <th class="p-3.5 font-semibold text-center">จัดการ</th>
                   </tr>
                 </thead>
                 <tbody id="recordsTableBody" class="divide-y divide-slate-800 text-sm">
-                  <tr><td colspan="10" class="p-6 text-center text-slate-400">กำลังโหลดข้อมูล...</td></tr>
+                  <tr><td colspan="13" class="p-6 text-center text-slate-400">กำลังโหลดข้อมูล...</td></tr>
                 </tbody>
               </table>
             </div>
@@ -791,6 +795,13 @@
       return s;
     }
 
+    function parseFeeNum(val) {
+      if (typeof val === "number") return isNaN(val) ? 0 : val;
+      const cleaned = String(val ?? "").replace(/[^0-9.-]+/g, "");
+      const n = parseFloat(cleaned);
+      return isNaN(n) ? 0 : n;
+    }
+
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -921,9 +932,9 @@
 
     function calcFormTotal(mode) {
       const prefix = mode === "edit" ? "edit" : "";
-      const col = Number(document.getElementById(prefix ? "editCollectionFee" : "collectionFee").value) || 0;
-      const disp = Number(document.getElementById(prefix ? "editDisposalFee" : "disposalFee").value) || 0;
-      const disc = Number(document.getElementById(prefix ? "editSortDiscount" : "sortDiscount").value) || 0;
+      const col = parseFeeNum(document.getElementById(prefix ? "editCollectionFee" : "collectionFee").value);
+      const disp = parseFeeNum(document.getElementById(prefix ? "editDisposalFee" : "disposalFee").value);
+      const disc = parseFeeNum(document.getElementById(prefix ? "editSortDiscount" : "sortDiscount").value);
       const total = Math.max(0, col + disp - disc);
       document.getElementById(prefix ? "editAmount" : "amount").value = total;
     }
@@ -941,25 +952,34 @@
         const rawRecords = Array.isArray(result.data) ? result.data : [];
         const rawLogs = Array.isArray(result.logs) ? result.logs : [];
 
-        appData.records = rawRecords.map((r, idx) => ({
-          id: r.id || (idx + 1),
-          rowNumber: Number(r.rowNumber) || (idx + 2),
-          sheetName: formatExactText(r.sheetName),
-          regDate: formatExactText(r.regDate) || "-",
-          binId: formatBinText(r.binId),
-          fullName: formatExactText(r.fullName),
-          phone: formatExactText(r.phone) || "-",
-          houseNo: formatExactText(r.houseNo) || "-",
-          village: formatExactText(r.village),
-          villageFull: formatExactText(r.villageFull) || formatExactText(r.village),
-          villageNum: formatExactText(r.villageNum),
-          customerType: formatExactText(r.customerType) || "ครัวเรือน",
-          collectFee: Number(r.collectFee) || 0,
-          disposalFee: Number(r.disposalFee) || 0,
-          discount: Number(r.discount) || 0,
-          amount: Number(r.amount) || 0,
-          status: formatExactText(r.status) || "ปกติ"
-        }));
+        appData.records = rawRecords.map((r, idx) => {
+          const collectFee = parseFeeNum(r.collectFee);
+          const disposalFee = parseFeeNum(r.disposalFee);
+          const discount = parseFeeNum(r.discount);
+          const amount = (r.amount !== undefined && r.amount !== null && String(r.amount).trim() !== "")
+            ? parseFeeNum(r.amount)
+            : (collectFee + disposalFee - discount);
+
+          return {
+            id: r.id || (idx + 1),
+            rowNumber: Number(r.rowNumber) || (idx + 2),
+            sheetName: formatExactText(r.sheetName),
+            regDate: formatExactText(r.regDate) || "-",
+            binId: formatBinText(r.binId),
+            fullName: formatExactText(r.fullName),
+            phone: formatExactText(r.phone) || "-",
+            houseNo: formatExactText(r.houseNo) || "-",
+            village: formatExactText(r.village),
+            villageFull: formatExactText(r.villageFull) || formatExactText(r.village),
+            villageNum: formatExactText(r.villageNum),
+            customerType: formatExactText(r.customerType) || "ครัวเรือน",
+            collectFee,
+            disposalFee,
+            discount,
+            amount,
+            status: formatExactText(r.status) || "ปกติ"
+          };
+        });
 
         appData.summary = (result.summary && typeof result.summary === "object") ? result.summary : {};
         appData.logs = rawLogs.map((l, idx) => ({
@@ -1004,10 +1024,10 @@
       const households = active.filter(r => r.customerType === "ครัวเรือน").length;
       const establishments = active.length - households;
       const totalBins = active.length;
-      const totalAmount = active.reduce((s, r) => s + (Number(r.amount) || 0), 0);
-      const sumCol = active.reduce((s, r) => s + (Number(r.collectFee) || 0), 0);
-      const sumDisp = active.reduce((s, r) => s + (Number(r.disposalFee) || 0), 0);
-      const sumDisc = active.reduce((s, r) => s + (Number(r.discount) || 0), 0);
+      const totalAmount = active.reduce((s, r) => s + parseFeeNum(r.amount), 0);
+      const sumCol = active.reduce((s, r) => s + parseFeeNum(r.collectFee), 0);
+      const sumDisp = active.reduce((s, r) => s + parseFeeNum(r.disposalFee), 0);
+      const sumDisc = active.reduce((s, r) => s + parseFeeNum(r.discount), 0);
       const editCount = appData.logs.filter(l => l.actionType.includes("แก้ไข")).length;
       const cancelCount = appData.records.filter(r => r.status === "ยกเลิก").length;
 
@@ -1022,7 +1042,6 @@
       document.getElementById("sumEditOnly").textContent = `${editCount.toLocaleString("th-TH")} ครั้ง`;
       document.getElementById("sumCancelOnly").textContent = `${cancelCount.toLocaleString("th-TH")} รายการ`;
 
-      // สัดส่วนครัวเรือน / สถานประกอบการ
       const totalActiveCount = active.length || 1;
       const hhPct = Math.round((households / totalActiveCount) * 100);
       const estPct = active.length ? Math.max(0, 100 - hhPct) : 0;
@@ -1031,16 +1050,9 @@
       document.getElementById("barHouseholds").style.width = `${hhPct}%`;
       document.getElementById("barEstablishments").style.width = `${estPct}%`;
 
-      // แยกถัง / ปี พ.ศ. / ถังร่วม
       const sharedMap = getSharedBinMap(active);
       const sharedRecords = [];
-      const sharedRowSet = new Set();
-      Object.values(sharedMap).forEach(list => {
-        list.forEach(item => {
-          sharedRecords.push(item);
-          sharedRowSet.add(item);
-        });
-      });
+      Object.values(sharedMap).forEach(list => list.forEach(item => sharedRecords.push(item)));
 
       const noBinRecords = active.filter(r => formatBinText(r.binId) === "-");
       const currentByYear = Math.max(2568, getCurrentBuddhistYear());
@@ -1057,9 +1069,7 @@
         if (yr < 2568) {
           oldBinCount += 1;
         } else {
-          if (yearCounts[yr] === undefined) {
-            yearsToShow.push(yr);
-          }
+          if (yearCounts[yr] === undefined) yearsToShow.push(yr);
           yearCounts[yr] = (yearCounts[yr] || 0) + 1;
         }
       });
@@ -1121,7 +1131,6 @@
         }).join("");
       }
 
-      // สรุปแยกตามประเภทผู้ลงทะเบียน
       const typeCardsEl = document.getElementById("typeBreakdownCards");
       const typeCounts = {};
       active.forEach(r => {
@@ -1139,7 +1148,6 @@
         `;
       }).join("");
 
-      // ตารางสรุปรายหมู่ (8 คอลัมน์) + กราฟแท่งรายหมู่
       const tbody = document.getElementById("dashboardVillageSummaryBody");
       const barContainer = document.getElementById("verticalBarChartContainer");
       const villageStats = VILLAGES.map((v, idx) => {
@@ -1147,21 +1155,22 @@
         const rows = active.filter(r => r.villageNum === vNo || r.village === `หมู่ ${vNo}` || r.villageFull === v);
         const hh = rows.filter(r => r.customerType === "ครัวเรือน").length;
         const est = rows.length - hh;
-        const noBin = rows.filter(r => formatBinText(r.binId) === "-").length;
-        const sharedGroupsCount = Object.keys(sharedMap).filter(k => k.startsWith(`${vNo}::`)).length;
-        const sum = rows.reduce((acc, r) => acc + (Number(r.amount) || 0), 0);
-        return { v, vNo, rows, hh, est, noBin, sharedGroupsCount, sum };
+        const vCol = rows.reduce((acc, r) => acc + parseFeeNum(r.collectFee), 0);
+        const vDisp = rows.reduce((acc, r) => acc + parseFeeNum(r.disposalFee), 0);
+        const vDisc = rows.reduce((acc, r) => acc + parseFeeNum(r.discount), 0);
+        const sum = rows.reduce((acc, r) => acc + parseFeeNum(r.amount), 0);
+        return { v, vNo, rows, hh, est, vCol, vDisp, vDisc, sum };
       });
 
       tbody.innerHTML = villageStats.map(item => `
         <tr class="hover:bg-slate-900/60">
           <td class="p-3.5 font-medium text-white">${escapeHtml(item.v)}</td>
+          <td class="p-3.5 text-center text-emerald-300 font-semibold">${item.rows.length.toLocaleString("th-TH")}</td>
           <td class="p-3.5 text-center">${item.hh.toLocaleString("th-TH")}</td>
           <td class="p-3.5 text-center">${item.est.toLocaleString("th-TH")}</td>
-          <td class="p-3.5 text-center text-amber-300">${item.noBin.toLocaleString("th-TH")}</td>
-          <td class="p-3.5 text-center text-cyan-300">${item.sharedGroupsCount.toLocaleString("th-TH")}</td>
-          <td class="p-3.5 text-center text-teal-300 font-semibold">${item.rows.length.toLocaleString("th-TH")}</td>
-          <td class="p-3.5 text-center text-emerald-300 font-semibold">${item.rows.length.toLocaleString("th-TH")}</td>
+          <td class="p-3.5 text-right text-slate-200">฿${item.vCol.toLocaleString("th-TH")}</td>
+          <td class="p-3.5 text-right text-amber-300">฿${item.vDisp.toLocaleString("th-TH")}</td>
+          <td class="p-3.5 text-right text-lime-300">฿${item.vDisc.toLocaleString("th-TH")}</td>
           <td class="p-3.5 text-right font-bold text-cyan-300">฿${item.sum.toLocaleString("th-TH")}</td>
         </tr>
       `).join("");
@@ -1178,10 +1187,9 @@
         `;
       }).join("");
 
-      // สรุปจำนวนรายแยกตามราคา
       const priceMap = {};
       active.forEach(r => {
-        const amt = Number(r.amount) || 0;
+        const amt = parseFeeNum(r.amount);
         if (!priceMap[amt]) priceMap[amt] = { count: 0, sum: 0 };
         priceMap[amt].count += 1;
         priceMap[amt].sum += amt;
@@ -1247,10 +1255,10 @@
       } else if (filterCode.startsWith("PRICE:")) {
         const amt = Number(filterCode.split(":")[1]);
         title = `ผู้ชำระอัตราค่าบริการ ฿${amt.toLocaleString("th-TH")} (ยกเว้นรายการยกเลิก)`;
-        rows = active.filter(r => (Number(r.amount) || 0) === amt);
+        rows = active.filter(r => parseFeeNum(r.amount) === amt);
       } else if (filterCode === "HAS_DISCOUNT") {
         title = "รายการที่มีส่วนลดการคัดแยกขยะ (ยกเว้นรายการยกเลิก)";
-        rows = active.filter(r => (Number(r.discount) || 0) > 0);
+        rows = active.filter(r => parseFeeNum(r.discount) > 0);
       } else if (filterCode === "EDIT_ONLY") {
         title = "ประวัติการแก้ไขข้อมูล";
         const editLogs = appData.logs.filter(l => l.actionType.includes("แก้ไข"));
@@ -1272,9 +1280,13 @@
         rows = appData.records.filter(r => r.status === "ยกเลิก");
       }
 
-      const sumAmt = rows.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const sumCol = rows.reduce((s, r) => s + parseFeeNum(r.collectFee), 0);
+      const sumDisp = rows.reduce((s, r) => s + parseFeeNum(r.disposalFee), 0);
+      const sumDisc = rows.reduce((s, r) => s + parseFeeNum(r.discount), 0);
+      const sumAmt = rows.reduce((s, r) => s + parseFeeNum(r.amount), 0);
+
       titleEl.textContent = title;
-      subEl.textContent = `พบ ${rows.length.toLocaleString("th-TH")} รายการ • ยอดรวม ฿${sumAmt.toLocaleString("th-TH")}`;
+      subEl.textContent = `พบ ${rows.length.toLocaleString("th-TH")} รายการ • เก็บขน ฿${sumCol.toLocaleString("th-TH")} • กำจัด ฿${sumDisp.toLocaleString("th-TH")} • ส่วนลด ฿${sumDisc.toLocaleString("th-TH")} • รวม ฿${sumAmt.toLocaleString("th-TH")}`;
 
       bodyEl.innerHTML = rows.length ? `
         <div class="overflow-x-auto rounded-xl border border-slate-800">
@@ -1286,7 +1298,9 @@
                 <th class="p-2.5">ชื่อ - นามสกุล</th>
                 <th class="p-2.5">บ้านเลขที่</th>
                 <th class="p-2.5">หมู่ที่</th>
-                <th class="p-2.5">ประเภท</th>
+                <th class="p-2.5 text-right">ค่าเก็บขน</th>
+                <th class="p-2.5 text-right">ค่ากำจัด</th>
+                <th class="p-2.5 text-right">ส่วนลด</th>
                 <th class="p-2.5 text-right">รวมทั้งสิ้น</th>
               </tr>
             </thead>
@@ -1298,8 +1312,10 @@
                   <td class="p-2.5 text-white font-medium">${escapeHtml(r.fullName)}</td>
                   <td class="p-2.5">${escapeHtml(r.houseNo)}</td>
                   <td class="p-2.5">${escapeHtml(r.villageFull || r.village)}</td>
-                  <td class="p-2.5">${escapeHtml(r.customerType)}</td>
-                  <td class="p-2.5 text-right font-bold text-emerald-300">฿${(Number(r.amount) || 0).toLocaleString("th-TH")}</td>
+                  <td class="p-2.5 text-right">฿${parseFeeNum(r.collectFee).toLocaleString("th-TH")}</td>
+                  <td class="p-2.5 text-right text-amber-300">฿${parseFeeNum(r.disposalFee).toLocaleString("th-TH")}</td>
+                  <td class="p-2.5 text-right text-lime-300">฿${parseFeeNum(r.discount).toLocaleString("th-TH")}</td>
+                  <td class="p-2.5 text-right font-bold text-emerald-300">฿${parseFeeNum(r.amount).toLocaleString("th-TH")}</td>
                 </tr>
               `).join("")}
             </tbody>
@@ -1337,7 +1353,7 @@
 
       const tbody = document.getElementById("recordsTableBody");
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="10" class="p-6 text-center text-slate-400">ไม่พบข้อมูลที่ตรงกับเงื่อนไข</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="13" class="p-6 text-center text-slate-400">ไม่พบข้อมูลที่ตรงกับเงื่อนไข</td></tr>`;
         return;
       }
 
@@ -1356,7 +1372,10 @@
             <td class="p-3.5 whitespace-nowrap">${escapeHtml(formatExactText(r.houseNo))}</td>
             <td class="p-3.5 whitespace-nowrap">${escapeHtml(r.villageFull || r.village)}</td>
             <td class="p-3.5">${escapeHtml(r.customerType)}</td>
-            <td class="p-3.5 text-right font-bold text-emerald-300 whitespace-nowrap">฿${(Number(r.amount) || 0).toLocaleString("th-TH")}</td>
+            <td class="p-3.5 text-right whitespace-nowrap">฿${parseFeeNum(r.collectFee).toLocaleString("th-TH")}</td>
+            <td class="p-3.5 text-right text-amber-300 whitespace-nowrap">฿${parseFeeNum(r.disposalFee).toLocaleString("th-TH")}</td>
+            <td class="p-3.5 text-right text-lime-300 whitespace-nowrap">฿${parseFeeNum(r.discount).toLocaleString("th-TH")}</td>
+            <td class="p-3.5 text-right font-bold text-emerald-300 whitespace-nowrap">฿${parseFeeNum(r.amount).toLocaleString("th-TH")}</td>
             <td class="p-3.5 text-center whitespace-nowrap">${badge}</td>
             <td class="p-3.5 text-center whitespace-nowrap">
               <div class="inline-flex items-center gap-1.5">
@@ -1410,10 +1429,10 @@
       }
 
       document.getElementById("editStatus").value = target.status || "ปกติ";
-      document.getElementById("editCollectionFee").value = Number(target.collectFee) || 0;
-      document.getElementById("editDisposalFee").value = Number(target.disposalFee) || 0;
-      document.getElementById("editSortDiscount").value = Number(target.discount) || 0;
-      document.getElementById("editAmount").value = Number(target.amount) || 0;
+      document.getElementById("editCollectionFee").value = parseFeeNum(target.collectFee);
+      document.getElementById("editDisposalFee").value = parseFeeNum(target.disposalFee);
+      document.getElementById("editSortDiscount").value = parseFeeNum(target.discount);
+      document.getElementById("editAmount").value = parseFeeNum(target.amount);
       document.getElementById("editDetailNote").value = "";
 
       const modal = document.getElementById("editModal");
@@ -1449,10 +1468,10 @@
         village: formatExactText(document.getElementById("editVillage").value),
         customerType: finalType,
         status: formatExactText(document.getElementById("editStatus").value) || "ปกติ",
-        collectFee: Number(document.getElementById("editCollectionFee").value) || 0,
-        disposalFee: Number(document.getElementById("editDisposalFee").value) || 0,
-        discount: Number(document.getElementById("editSortDiscount").value) || 0,
-        amount: Number(document.getElementById("editAmount").value) || 0,
+        collectFee: parseFeeNum(document.getElementById("editCollectionFee").value),
+        disposalFee: parseFeeNum(document.getElementById("editDisposalFee").value),
+        discount: parseFeeNum(document.getElementById("editSortDiscount").value),
+        amount: parseFeeNum(document.getElementById("editAmount").value),
         detail: formatExactText(document.getElementById("editDetailNote").value) || "แก้ไขข้อมูลผู้ลงทะเบียน",
         adminRole: sessionStorage.getItem("silaloy_role") || "ระบบฉัน"
       };
@@ -1545,7 +1564,7 @@
       container.innerHTML = VILLAGES.map((v, idx) => {
         const vNo = String(idx + 1);
         const rows = active.filter(r => r.villageNum === vNo || r.village === `หมู่ ${vNo}` || r.villageFull === v);
-        const sum = rows.reduce((acc, r) => acc + (Number(r.amount) || 0), 0);
+        const sum = rows.reduce((acc, r) => acc + parseFeeNum(r.amount), 0);
         return `
           <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 space-y-2">
             <div class="font-bold text-white">${escapeHtml(v)}</div>
@@ -1636,10 +1655,10 @@
         houseNo: formatExactText(document.getElementById("houseNo").value),
         village: formatExactText(document.getElementById("village").value),
         customerType: finalType,
-        collectFee: Number(document.getElementById("collectionFee").value) || 0,
-        disposalFee: Number(document.getElementById("disposalFee").value) || 0,
-        discount: Number(document.getElementById("sortDiscount").value) || 0,
-        amount: Number(document.getElementById("amount").value) || 0,
+        collectFee: parseFeeNum(document.getElementById("collectionFee").value),
+        disposalFee: parseFeeNum(document.getElementById("disposalFee").value),
+        discount: parseFeeNum(document.getElementById("sortDiscount").value),
+        amount: parseFeeNum(document.getElementById("amount").value),
         status: "ปกติ",
         adminRole: sessionStorage.getItem("silaloy_role") || "ระบบฉัน"
       };
