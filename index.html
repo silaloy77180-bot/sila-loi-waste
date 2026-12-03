@@ -414,6 +414,7 @@
               </button>
             </div>
 
+            <!-- ช่องค้นหาในหน้าประวัติแก้ไข & ยกเลิก -->
             <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center bg-slate-900/70 p-3.5 rounded-2xl border border-slate-800">
               <div class="relative flex-1">
                 <i class="fa-solid fa-search absolute left-3.5 top-3 text-slate-400"></i>
@@ -625,6 +626,50 @@
       return s;
     }
 
+    function pickField(obj, keys, fallback = "") {
+      if (!obj || typeof obj !== "object") return fallback;
+      for (const k of keys) {
+        if (obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== "") {
+          return obj[k];
+        }
+      }
+      return fallback;
+    }
+
+    function normalizeRecord(raw, idx) {
+      return {
+        id: pickField(raw, ["id", "ID", "rowId"], ""),
+        rowIndex: Number(pickField(raw, ["rowIndex", "row"], idx + 2)) || (idx + 2),
+        regDate: formatExactText(pickField(raw, ["regDate", "date", "วันลงทะเบียน", "วันที่ลงทะเบียน"], "")),
+        binId: formatBinText(pickField(raw, ["binId", "binNo", "bin", "เลขถังขยะ", "เลขถัง"], "-")),
+        fullName: formatExactText(pickField(raw, ["fullName", "name", "ชื่อ - นามสกุล", "ชื่อ-นามสกุล", "ชื่อ"], "")),
+        phone: formatExactText(pickField(raw, ["phone", "tel", "เบอร์โทรศัพท์", "เบอร์โทร"], "")),
+        houseNo: formatExactText(pickField(raw, ["houseNo", "house", "addressNo", "บ้านเลขที่"], "")),
+        village: formatExactText(pickField(raw, ["village", "moo", "หมู่ที่", "หมู่ที่ / หมู่บ้าน", "หมู่บ้าน"], "")),
+        customerType: formatExactText(pickField(raw, ["customerType", "type", "ประเภทผู้ลงทะเบียน", "ประเภท"], "ครัวเรือน")),
+        customerTypeDetail: formatExactText(pickField(raw, ["customerTypeDetail", "typeDetail", "detailType", "รายละเอียดประเภท"], "")),
+        collectionFee: Number(pickField(raw, ["collectionFee", "collection", "ค่าเก็บขน"], 0)) || 0,
+        disposalFee: Number(pickField(raw, ["disposalFee", "disposal", "ค่ากำจัด"], 0)) || 0,
+        sortDiscount: Number(pickField(raw, ["sortDiscount", "discount", "ส่วนลดการคัดแยกขยะ", "ส่วนลด"], 0)) || 0,
+        amount: Number(pickField(raw, ["amount", "total", "รวมทั้งสิ้น", "ยอดรวม"], 0)) || 0,
+        status: formatExactText(pickField(raw, ["status", "สถานะ"], "ปกติ")) || "ปกติ"
+      };
+    }
+
+    function normalizeLog(raw) {
+      return {
+        timestamp: formatExactText(pickField(raw, ["timestamp", "dateTime", "time", "วัน-เวลาที่ทำรายการ", "วันเวลา"], "")),
+        action: formatExactText(pickField(raw, ["action", "type", "รายการ"], "")),
+        village: formatExactText(pickField(raw, ["village", "moo", "หมู่", "หมู่ที่"], "")),
+        binId: formatBinText(pickField(raw, ["binId", "binNo", "bin", "เลขถังขยะ", "เลขถัง"], "-")),
+        houseNo: formatExactText(pickField(raw, ["houseNo", "house", "บ้านเลขที่"], "")),
+        fullName: formatExactText(pickField(raw, ["fullName", "name", "ชื่อ - นามสกุล", "ชื่อ-นามสกุล"], "")),
+        detail: formatExactText(pickField(raw, ["detail", "reason", "note", "รายละเอียด / เหตุผล", "รายละเอียด", "เหตุผล"], "")),
+        user: formatExactText(pickField(raw, ["user", "role", "admin", "ผู้ดำเนินการ"], "")),
+        cancelDate: formatExactText(pickField(raw, ["cancelDate", "วันที่ยกเลิก"], ""))
+      };
+    }
+
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -723,22 +768,37 @@
       document.getElementById(prefix ? "editAmount" : "amount").value = total;
     }
 
+    async function fetchSheetJson(url) {
+      const res = await fetch(url);
+      const text = await res.text();
+      return JSON.parse(text);
+    }
+
     async function loadData(showLoader = false) {
       const loader = document.getElementById("loadingBar");
       const statusText = document.getElementById("connectionStatusText");
       if (showLoader && loader) loader.classList.remove("hidden");
 
       try {
-        const res = await fetch(`${GAS_WEB_APP_URL}?action=list&_t=${Date.now()}`);
-        const data = await res.json();
-        appData.records = Array.isArray(data.records) ? data.records.map((r, idx) => ({
-          ...r,
-          rowIndex: r.rowIndex || idx + 2,
-          binId: formatBinText(r.binId),
-          houseNo: formatExactText(r.houseNo),
-          regDate: formatExactText(r.regDate)
-        })) : [];
-        appData.logs = Array.isArray(data.logs) ? data.logs : [];
+        let data;
+        try {
+          data = await fetchSheetJson(`${GAS_WEB_APP_URL}?action=list&_t=${Date.now()}`);
+        } catch (e) {
+          data = await fetchSheetJson(`${GAS_WEB_APP_URL}?_t=${Date.now()}`);
+        }
+
+        const rawRecords = Array.isArray(data)
+          ? data
+          : (Array.isArray(data.records) ? data.records : (Array.isArray(data.data) ? data.data : (Array.isArray(data.rows) ? data.rows : [])));
+
+        const rawLogs = Array.isArray(data.logs)
+          ? data.logs
+          : (Array.isArray(data.history) ? data.history : []);
+
+        appData.records = rawRecords.map((r, idx) => normalizeRecord(r, idx));
+        appData.logs = rawLogs.map(l => normalizeLog(l));
+        appData.summary = (data && typeof data.summary === "object" && data.summary) ? data.summary : {};
+
         if (statusText) {
           statusText.textContent = "ONLINE • SYNCED";
           statusText.classList.remove("text-amber-400");
