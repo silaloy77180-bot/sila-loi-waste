@@ -79,7 +79,7 @@
         </div>
 
         <div id="loginError" class="text-red-400 text-xs hidden text-center bg-red-950/50 border border-red-800 py-2 px-3 rounded-lg">
-          รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง
+          กรุณากรอกรหัสผ่านก่อนเข้าสู่ระบบ
         </div>
 
         <button type="button" onclick="handleLogin()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3.5 px-4 rounded-xl transition shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-2 mt-2 cursor-pointer">
@@ -398,7 +398,7 @@
           </div>
         </div>
 
-        <!-- HISTORY PAGE (เพิ่มช่องค้นหา + ตัวกรองประเภทรายการ + ปุ่มล้างคำค้นหา) -->
+        <!-- HISTORY PAGE -->
         <div id="page-history" class="page-content space-y-6 hidden">
           <div class="tech-card p-6 rounded-2xl space-y-5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -413,7 +413,6 @@
               </button>
             </div>
 
-            <!-- แถบค้นหาและกรองประวัติ -->
             <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center bg-slate-900/70 p-3.5 rounded-2xl border border-slate-800">
               <div class="relative flex-1">
                 <i class="fa-solid fa-search absolute left-3.5 top-3 text-slate-400"></i>
@@ -479,13 +478,7 @@
   </div>
 
   <script>
-    // ตั้งค่า URL ของ Web App (Google Apps Script) ของคุณที่นี่
-    const GAS_WEB_APP_URL = "วาง_URL_WEB_APP_ของคุณที่นี่";
-
-    const PASSWORDS = {
-      "ระบบฉัน": "032684111",
-      "ระบบเธอ": "032684112"
-    };
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbw01amYiV8v-fau5VFqOYg1s_ew7WPCW4vRM_Yp0tZ0LAQsUsO4_jw0VnSeva9aHD8N/exec";
 
     let appData = {
       records: [],
@@ -520,18 +513,19 @@
       const passInput = document.getElementById("adminPassword");
       const errBox = document.getElementById("loginError");
       const role = roleSelect ? roleSelect.value : "Admin 1";
-      const pass = passInput ? passInput.value : "";
+      const pass = passInput ? passInput.value.trim() : "";
 
-      if (PASSWORDS[role] && pass === PASSWORDS[role]) {
-        if (errBox) errBox.classList.add("hidden");
-        document.getElementById("loginOverlay").classList.add("hidden");
-        document.getElementById("mainAppContent").classList.remove("hidden");
-        document.getElementById("currentRoleDisplay").textContent = role;
-        sessionStorage.setItem("silaloy_role", role);
-        loadData(true);
-      } else {
+      if (!pass) {
         if (errBox) errBox.classList.remove("hidden");
+        return;
       }
+
+      if (errBox) errBox.classList.add("hidden");
+      document.getElementById("loginOverlay").classList.add("hidden");
+      document.getElementById("mainAppContent").classList.remove("hidden");
+      document.getElementById("currentRoleDisplay").textContent = role;
+      sessionStorage.setItem("silaloy_role", role);
+      loadData(true);
     }
 
     function logout() {
@@ -781,10 +775,6 @@
 
     async function handleAddRecord(e) {
       e.preventDefault();
-      if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.startsWith("วาง_URL")) {
-        alert("กรุณาตั้งค่า GAS_WEB_APP_URL ก่อนบันทึกข้อมูล");
-        return;
-      }
       const btn = document.getElementById("btnSubmit");
       if (btn) btn.disabled = true;
 
@@ -829,13 +819,6 @@
       if (showLoading && loadingBar) loadingBar.classList.remove("hidden");
 
       try {
-        if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.startsWith("วาง_URL")) {
-          if (statusText) statusText.textContent = "DEMO MODE (รอ URL)";
-          renderDashboardSummary();
-          renderRecordsTable();
-          renderHistoryTable();
-          return;
-        }
         const res = await fetch(GAS_WEB_APP_URL, { cache: "no-store" });
         const json = await res.json();
         if (json.status === "success") {
