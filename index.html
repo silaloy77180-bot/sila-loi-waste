@@ -79,7 +79,7 @@
         </div>
 
         <div id="loginError" class="text-red-400 text-xs hidden text-center bg-red-950/50 border border-red-800 py-2 px-3 rounded-lg">
-          รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง
+          รหัสผ่านไม่ถูกต้อง กรุณาตรวจสอบสิทธิ์ผู้ใช้งานและรหัสผ่านอีกครั้ง
         </div>
 
         <button type="button" onclick="handleLogin()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3.5 px-4 rounded-xl transition shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-2 mt-2 cursor-pointer">
@@ -127,7 +127,7 @@
             <p id="currentRoleDisplay" class="text-xs font-bold text-emerald-400 truncate">ระบบฉัน</p>
           </div>
         </div>
-        <button type="button" onclick="logout()" class="w-full bg-red-950/40 hover:bg-red-900/60 text-red-400 px-4 py-2.5 rounded-xl text-xs font-semibold transition border border-red-800/50 flex items-center justify-center gap-2">
+        <button type="button" onclick="logout()" class="w-full bg-red-950/40 hover:bg-red-900/60 text-red-400 px-4 py-2.5 rounded-xl text-xs font-semibold transition border border-red-800/50 flex items-center justify-center gap-2 cursor-pointer">
           <i class="fa-solid fa-power-off"></i> ตัดการเชื่อมต่อระบบ
         </button>
       </div>
@@ -169,138 +169,74 @@
         <!-- DASHBOARD PAGE -->
         <div id="page-dashboard" class="page-content space-y-6">
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <button type="button" onclick="openSourceModal('TYPE:ครัวเรือน')" class="tech-card p-5 rounded-2xl flex justify-between items-center text-left cursor-pointer">
+            <div class="tech-card p-5 rounded-2xl flex justify-between items-center">
               <div>
                 <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">จำนวนครัวเรือน</p>
                 <h3 id="statTotalHouseholds" class="text-2xl font-bold text-emerald-400 mt-1">0 ราย</h3>
-                <p class="text-xs text-emerald-300/80 mt-1">ยกเว้นรายการยกเลิก • คลิกดูที่มา</p>
+                <p class="text-xs text-emerald-300/80 mt-1">ยกเว้นรายการยกเลิก</p>
               </div>
               <div class="bg-emerald-500/20 text-emerald-400 p-3.5 rounded-xl text-xl border border-emerald-500/30"><i class="fa-solid fa-house-user"></i></div>
-            </button>
+            </div>
 
-            <button type="button" onclick="openSourceModal('ESTABLISHMENTS_ONLY')" class="tech-card p-5 rounded-2xl flex justify-between items-center text-left cursor-pointer">
+            <div class="tech-card p-5 rounded-2xl flex justify-between items-center">
               <div>
                 <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">จำนวนสถานประกอบการ</p>
                 <h3 id="statTotalEstablishments" class="text-2xl font-bold text-cyan-400 mt-1">0 แห่ง</h3>
-                <p class="text-xs text-cyan-300/80 mt-1">ยกเว้นรายการยกเลิก • คลิกดูที่มา</p>
+                <p class="text-xs text-cyan-300/80 mt-1">ยกเว้นรายการยกเลิก</p>
               </div>
               <div class="bg-cyan-500/20 text-cyan-400 p-3.5 rounded-xl text-xl border border-cyan-500/30"><i class="fa-solid fa-building"></i></div>
-            </button>
+            </div>
 
-            <button type="button" onclick="openSourceModal('ALL_BINS_ACTIVE')" class="tech-card p-5 rounded-2xl flex justify-between items-center text-left cursor-pointer border-teal-500/40">
+            <div class="tech-card p-5 rounded-2xl flex justify-between items-center border-teal-500/40">
               <div>
                 <p class="text-xs font-semibold text-teal-300 uppercase tracking-wider">ผลรวมจำนวนถังทั้งหมด</p>
                 <h3 id="statTotalBinsAllTypes" class="text-2xl font-bold text-teal-300 mt-1">0 ใบ</h3>
-                <p class="text-xs text-slate-400 mt-1">รวมไม่มีเลขถัง • ยกเว้นยกเลิก • คลิกดูที่มา</p>
+                <p class="text-xs text-slate-400 mt-1">รวมไม่มีเลขถัง • ยกเว้นยกเลิก</p>
               </div>
               <div class="bg-teal-500/20 text-teal-300 p-3.5 rounded-xl text-xl border border-teal-500/30"><i class="fa-solid fa-dumpster"></i></div>
-            </button>
+            </div>
 
-            <button type="button" onclick="openSourceModal('ALL_ACTIVE')" class="bg-gradient-to-r from-emerald-800 to-teal-800 text-white p-5 rounded-2xl shadow-lg border border-emerald-500/40 flex justify-between items-center text-left cursor-pointer">
+            <div class="bg-gradient-to-r from-emerald-800 to-teal-800 text-white p-5 rounded-2xl shadow-lg border border-emerald-500/40 flex justify-between items-center">
               <div>
                 <p class="text-xs font-semibold text-emerald-200 uppercase tracking-wider">ผลรวมทั้งหมด (ยกเว้นยกเลิก)</p>
                 <h3 id="statTotalAmount" class="text-2xl font-bold mt-1 text-emerald-300">฿0</h3>
-                <p class="text-xs text-emerald-200 mt-1">รวมทั้งหมด <span id="statTotalActive">0</span> รายการ • คลิกดูที่มา</p>
+                <p class="text-xs text-emerald-200 mt-1">รวมทั้งหมด <span id="statTotalActive">0</span> รายการ</p>
               </div>
               <div class="bg-white/10 text-white p-3.5 rounded-xl text-xl border border-white/20"><i class="fa-solid fa-sack-dollar"></i></div>
-            </button>
+            </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            <button type="button" onclick="openSourceModal('ALL_ACTIVE')" class="tech-card p-4 rounded-2xl text-left cursor-pointer">
+            <div class="tech-card p-4 rounded-2xl">
               <p class="text-xs font-semibold text-slate-400">รวมค่าเก็บขน (ยกเว้นยกเลิก)</p>
               <h3 id="sumCollectionFee" class="text-xl font-bold text-white mt-1">฿0</h3>
-              <p class="text-[11px] text-emerald-400 mt-1">คลิกดูรายละเอียดทุกรายการ →</p>
-            </button>
+            </div>
 
-            <button type="button" onclick="openSourceModal('ALL_ACTIVE')" class="tech-card p-4 rounded-2xl text-left cursor-pointer">
+            <div class="tech-card p-4 rounded-2xl">
               <p class="text-xs font-semibold text-slate-400">รวมค่ากำจัด (ยกเว้นยกเลิก)</p>
               <h3 id="sumDisposalFee" class="text-xl font-bold text-cyan-300 mt-1">฿0</h3>
-              <p class="text-[11px] text-cyan-400 mt-1">คลิกดูรายละเอียดทุกรายการ →</p>
-            </button>
+            </div>
 
-            <button type="button" onclick="openSourceModal('HAS_DISCOUNT')" class="tech-card p-4 rounded-2xl text-left cursor-pointer">
+            <div class="tech-card p-4 rounded-2xl">
               <p class="text-xs font-semibold text-slate-400">รวมส่วนลดการคัดแยกขยะ</p>
               <h3 id="sumSortDiscount" class="text-xl font-bold text-lime-300 mt-1">฿0</h3>
-              <p class="text-[11px] text-lime-400 mt-1">คลิกดูรายชื่อที่ได้ส่วนลด →</p>
-            </button>
+            </div>
 
-            <button type="button" onclick="openSourceModal('EDIT_ONLY')" class="tech-card p-4 rounded-2xl text-left cursor-pointer border-amber-500/40">
+            <div class="tech-card p-4 rounded-2xl border-amber-500/40">
               <p class="text-xs font-semibold text-amber-400">ผลรวมการแก้ไข (แยกเฉพาะ)</p>
               <h3 id="sumEditOnly" class="text-xl font-bold text-amber-300 mt-1">0 ครั้ง</h3>
-              <p class="text-[11px] text-amber-300/90 mt-1">ไม่รวมยอดยกเลิก • คลิกดูที่มา →</p>
-            </button>
+            </div>
 
-            <button type="button" onclick="openSourceModal('CANCEL_ONLY')" class="tech-card p-4 rounded-2xl text-left cursor-pointer border-rose-500/40">
+            <div class="tech-card p-4 rounded-2xl border-rose-500/40">
               <p class="text-xs font-semibold text-rose-400">ผลรวมการยกเลิก (แยกเฉพาะ)</p>
               <h3 id="sumCancelOnly" class="text-xl font-bold text-rose-300 mt-1">0 รายการ</h3>
-              <p class="text-[11px] text-rose-300/90 mt-1">ไม่รวมยอดแก้ไข • คลิกดูที่มา →</p>
-            </button>
-          </div>
-
-          <div class="tech-card p-6 rounded-2xl space-y-5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
-                <h3 class="font-bold text-white text-base">
-                  <i class="fa-solid fa-trash-can text-emerald-400 mr-2"></i> สรุปแยก: ผลรวมถังทั้งหมด / ไม่มีเลขถังขยะ / ถังร่วม / แยกปี พ.ศ. ตั้งแต่ 2568 ไปยังอนาคตอัตโนมัติ / ถังเก่า
-                </h3>
-                <p class="text-xs text-slate-400">ไม่นับรวมรายการที่ยกเลิก — แยกทุกปี พ.ศ. ที่อยู่ในเลขถัง และสร้างการ์ดตั้งแต่ 2568 ไปยังอนาคตอัตโนมัติ</p>
-              </div>
-              <div class="flex flex-wrap gap-2">
-                <button type="button" onclick="openSourceModal('ALL_BINS_ACTIVE')" class="text-xs px-3.5 py-1.5 rounded-xl bg-teal-500/20 hover:bg-teal-500/30 text-teal-300 border border-teal-500/40 font-semibold w-fit cursor-pointer">
-                  ผลรวมถังทั้งหมด <span id="badgeTotalBins">0</span> ใบ
-                </button>
-                <button type="button" onclick="openSourceModal('NO_BIN')" class="text-xs px-3.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-semibold w-fit cursor-pointer">
-                  ไม่มีเลขถังขยะ <span id="badgeNoBin">0</span> รายการ
-                </button>
-                <button type="button" onclick="openSourceModal('BIN_SHARED')" class="text-xs px-3.5 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 font-semibold w-fit cursor-pointer">
-                  ถังร่วม <span id="badgeSharedBin">0</span> รายการ
-                </button>
-              </div>
-            </div>
-
-            <div id="binBreakdownCards" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3"></div>
-
-            <div class="bg-slate-900/90 border border-cyan-500/30 rounded-2xl p-4 space-y-3">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <h4 class="text-sm font-bold text-cyan-300">
-                  <i class="fa-solid fa-users-rectangle mr-1.5"></i> รายการถังร่วม (นับ 1 รายการต่อถังร่วม • แสดงชื่อผู้ที่ใช้ร่วมกับใคร)
-                </h4>
-                <button type="button" onclick="openSourceModal('BIN_SHARED')" class="text-xs text-cyan-300 hover:underline w-fit cursor-pointer">
-                  เปิดตารางถังร่วมแบบเต็ม →
-                </button>
-              </div>
-              <div id="sharedBinGroupsList" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                <div class="text-slate-400">ไม่มีข้อมูลถังร่วม</div>
-              </div>
             </div>
           </div>
 
           <div class="tech-card p-6 rounded-2xl">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-              <div>
-                <h3 class="font-bold text-white text-base">
-                  <i class="fa-solid fa-layer-group text-emerald-400 mr-2"></i> สรุปจำนวนแยกตามประเภทผู้ลงทะเบียน
-                </h3>
-                <p class="text-xs text-slate-400">นับเฉพาะผู้ลงทะเบียนสถานะปกติ (ยกเว้นรายการยกเลิก) — คลิกที่การ์ดเพื่อดูข้อมูลที่มา</p>
-              </div>
-              <button type="button" onclick="openSourceModal('ALL_ACTIVE')" class="text-xs px-3.5 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-semibold w-fit cursor-pointer">
-                <i class="fa-solid fa-table-list mr-1"></i> ดูผลรวมทั้งหมด (ยกเว้นยกเลิก)
-              </button>
-            </div>
-            <div id="typeBreakdownCards" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
-          </div>
-
-          <!-- ตารางสรุปยอดราคา (คอลัมน์ รวมทั้งหมด (รายการ) อยู่ช่องหน้าสุดต่อจากชื่อหมู่บ้าน) -->
-          <div class="tech-card p-6 rounded-2xl">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-              <div>
-                <h3 class="font-bold text-white text-base">
-                  <i class="fa-solid fa-table text-emerald-400 mr-2"></i> สรุปยอดราคา และแยกจำนวนครัวเรือนกับสถานประกอบการ (รายหมู่)
-                </h3>
-                <p class="text-xs text-slate-400">คำนวณเฉพาะผู้ลงทะเบียนสถานะปกติ (ยกเว้นรายการที่ยกเลิก) — ผลรวมถังนับรวมรายการที่ไม่มีเลขถังด้วย</p>
-              </div>
-            </div>
+            <h3 class="font-bold text-white text-base mb-4">
+              <i class="fa-solid fa-table text-emerald-400 mr-2"></i> สรุปยอดราคา และแยกจำนวนครัวเรือนกับสถานประกอบการ (รายหมู่)
+            </h3>
             <div class="overflow-x-auto rounded-xl border border-slate-800">
               <table class="w-full text-left border-collapse">
                 <thead>
@@ -309,80 +245,13 @@
                     <th class="p-3.5 font-semibold text-center text-emerald-300">รวมทั้งหมด (รายการ)</th>
                     <th class="p-3.5 font-semibold text-center">ครัวเรือน (ราย)</th>
                     <th class="p-3.5 font-semibold text-center">สถานประกอบการ (แห่ง)</th>
-                    <th class="p-3.5 font-semibold text-center">ไม่มีเลขถัง</th>
-                    <th class="p-3.5 font-semibold text-center">ถังร่วม (กลุ่ม)</th>
-                    <th class="p-3.5 font-semibold text-center">ผลรวมถังทั้งหมด (ใบ)</th>
                     <th class="p-3.5 font-semibold text-right">รวมทั้งสิ้น (บาท)</th>
                   </tr>
                 </thead>
-                <tbody id="dashboardVillageSummaryBody" class="divide-y divide-slate-800 text-sm"></tbody>
+                <tbody id="dashboardVillageSummaryBody" class="divide-y divide-slate-800 text-sm">
+                  <tr><td colspan="5" class="p-6 text-center text-slate-400">กำลังคำนวณข้อมูล...</td></tr>
+                </tbody>
               </table>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div class="tech-card p-6 rounded-2xl lg:col-span-2 flex flex-col justify-between">
-              <div>
-                <div class="flex justify-between items-center mb-4">
-                  <div>
-                    <h3 class="font-bold text-white text-base"><i class="fa-solid fa-chart-column text-emerald-400 mr-2"></i> สถิติผู้ลงทะเบียนแยกตามรายหมู่บ้าน (หมู่ 1 - 9)</h3>
-                    <p class="text-xs text-slate-400">เปรียบเทียบจำนวนรายที่ใช้งานปกติในแต่ละหมู่ (ยกเว้นรายการยกเลิก)</p>
-                  </div>
-                </div>
-                <div class="grid grid-cols-9 gap-2 items-end h-56 pt-6 pb-2 border-b border-slate-800" id="verticalBarChartContainer"></div>
-              </div>
-            </div>
-
-            <div class="tech-card p-6 rounded-2xl flex flex-col justify-between">
-              <div>
-                <h3 class="font-bold text-white text-base mb-1"><i class="fa-solid fa-chart-pie text-emerald-400 mr-2"></i> สัดส่วนประเภทผู้ลงทะเบียน</h3>
-                <p class="text-xs text-slate-400 mb-4">เปรียบเทียบครัวเรือนและสถานประกอบการ (ยกเว้นรายการยกเลิก)</p>
-
-                <div class="space-y-4 pt-2">
-                  <div>
-                    <div class="flex justify-between text-xs font-semibold mb-1">
-                      <span class="text-emerald-400">ครัวเรือน</span>
-                      <span id="pctHouseholds" class="text-slate-300">0%</span>
-                    </div>
-                    <div class="w-full bg-slate-800 rounded-full h-3 overflow-hidden border border-slate-700">
-                      <div id="barHouseholds" class="bg-emerald-500 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
-                    </div>
-                  </div>
-
-                  <div>
-                    <div class="flex justify-between text-xs font-semibold mb-1">
-                      <span class="text-cyan-400">สถานประกอบการ</span>
-                      <span id="pctEstablishments" class="text-slate-300">0%</span>
-                    </div>
-                    <div class="w-full bg-slate-800 rounded-full h-3 overflow-hidden border border-slate-700">
-                      <div id="barEstablishments" class="bg-cyan-500 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 mt-6 text-center">
-                <p class="text-xs text-slate-400">สถานะระบบฐานข้อมูล</p>
-                <p id="dbStatusText" class="text-sm font-bold text-emerald-400 mt-0.5"><i class="fa-solid fa-circle-check"></i> พร้อมซิงค์ข้อมูล</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="tech-card p-6 rounded-2xl">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-              <div>
-                <h3 class="font-bold text-white text-base">
-                  <i class="fa-solid fa-tags text-emerald-400 mr-2"></i> สรุปจำนวนรายแยกตามอัตราค่าบริการรวมทั้งสิ้น (ทุกราคา)
-                </h3>
-                <p class="text-xs text-slate-400">คลิกที่การ์ดราคาเพื่อดูรายชื่อผู้ชำระเฉพาะสถานะปกติ (ยกเว้นรายการยกเลิก)</p>
-              </div>
-              <span class="text-xs px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 w-fit">
-                คลิกดูรายชื่อได้
-              </span>
-            </div>
-
-            <div id="priceBreakdownContainer" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
-              <div class="col-span-full text-center text-slate-400 text-sm py-4">กำลังคำนวณข้อมูลราคา...</div>
             </div>
           </div>
         </div>
@@ -395,7 +264,7 @@
             </h2>
             <p class="text-sm text-slate-400 mb-5">กรอกข้อมูลผู้ชำระค่าบริการจัดเก็บขยะมูลฝอย (ตรงกับคอลัมน์ A–P ในชีส)</p>
 
-            <form id="addForm" action="javascript:void(0)" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <form id="addForm" action="javascript:void(0)" onsubmit="handleAddRecord(event)" class="grid grid-cols-1 md:grid-cols-4 gap-4">
               <div>
                 <label class="block text-sm font-medium mb-1 text-slate-300">วันลงทะเบียน *</label>
                 <input type="text" id="regDate" required placeholder="เช่น 24.11.2569" class="w-full border border-slate-700 rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-emerald-500 outline-none bg-slate-900 text-white">
@@ -473,33 +342,25 @@
             <div class="flex flex-col md:flex-row justify-between gap-4 mb-5">
               <div class="relative flex-1">
                 <i class="fa-solid fa-search absolute left-3.5 top-3.5 text-slate-400"></i>
-                <input type="text" id="searchInput" oninput="scheduleTableRender()" placeholder="ค้นหาวันลงทะเบียน, เลขถังขยะ, ชื่อ-นามสกุล, เบอร์โทร, บ้านเลขที่, ชื่อบริษัท/ประเภท..." class="w-full pl-10 pr-4 py-2.5 border border-slate-700 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-900 text-white">
+                <input type="text" id="searchInput" oninput="renderRecordsTable()" placeholder="ค้นหาวันลงทะเบียน, เลขถังขยะ, ชื่อ-นามสกุล, เบอร์โทร, บ้านเลขที่, ชื่อบริษัท/ประเภท..." class="w-full pl-10 pr-4 py-2.5 border border-slate-700 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-900 text-white">
               </div>
-              <div class="w-full md:w-56">
-                <select id="filterCustomerType" onchange="currentPage=1; renderTable();" class="w-full border border-slate-700 rounded-xl px-4 py-2.5 outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-900 text-white">
-                  <option value="">-- ทุกประเภท --</option>
-                  <option value="ครัวเรือน">1. ครัวเรือน</option>
-                  <option value="บริษัท/สำนักงาน/โรงงาน">2. บริษัท/สำนักงาน/โรงงาน</option>
-                  <option value="ร้านค้า/ร้านอาหาร">3. ร้านค้า/ร้านอาหาร</option>
-                  <option value="อนามัย">4. อนามัย</option>
-                  <option value="โรงเรียน">5. โรงเรียน</option>
-                  <option value="วัด">6. วัด</option>
-                  <option value="บ้านพัก/ห้องเช่า">7. บ้านพัก/ห้องเช่า</option>
-                  <option value="อื่นๆ">8. อื่นๆ</option>
+              <div class="flex flex-wrap gap-2">
+                <select id="filterVillage" onchange="renderRecordsTable()" class="border border-slate-700 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-900 text-white text-sm">
+                  <option value="">ทุกหมู่บ้าน (1–9)</option>
+                  <option value="1">หมู่ 1 บ้านห้วยขวาง</option>
+                  <option value="2">หมู่ 2 บ้านนาปุ่ม</option>
+                  <option value="3">หมู่ 3 บ้านหนองคาง</option>
+                  <option value="4">หมู่ 4 บ้านหนองหญ้าปล้อง</option>
+                  <option value="5">หมู่ 5 บ้านลาดวิถี</option>
+                  <option value="6">หมู่ 6 บ้านเขาโป่ง</option>
+                  <option value="7">หมู่ 7 บ้านหนองกลางดง</option>
+                  <option value="8">หมู่ 8 บ้านเกาะนาน้อย</option>
+                  <option value="9">หมู่ 9 บ้านเขาน้อยห้วยตามา</option>
                 </select>
-              </div>
-              <div class="w-full md:w-64">
-                <select id="filterVillage" onchange="currentPage=1; renderTable();" class="w-full border border-slate-700 rounded-xl px-4 py-2.5 outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-900 text-white">
-                  <option value="">-- แสดงทุกหมู่บ้าน --</option>
-                  <option value="หมู่ 1 บ้านห้วยขวาง">หมู่ 1 บ้านห้วยขวาง</option>
-                  <option value="หมู่ 2 บ้านนาปุ่ม">หมู่ 2 บ้านนาปุ่ม</option>
-                  <option value="หมู่ 3 บ้านหนองคาง">หมู่ 3 บ้านหนองคาง</option>
-                  <option value="หมู่ 4 บ้านหนองหญ้าปล้อง">หมู่ 4 บ้านหนองหญ้าปล้อง</option>
-                  <option value="หมู่ 5 บ้านลาดวิถี">หมู่ 5 บ้านลาดวิถี</option>
-                  <option value="หมู่ 6 บ้านเขาโป่ง">หมู่ 6 บ้านเขาโป่ง</option>
-                  <option value="หมู่ 7 บ้านหนองกลางดง">หมู่ 7 บ้านหนองกลางดง</option>
-                  <option value="หมู่ 8 บ้านเกาะนาน้อย">หมู่ 8 บ้านเกาะนาน้อย</option>
-                  <option value="หมู่ 9 บ้านเขาน้อยห้วยตามา">หมู่ 9 บ้านเขาน้อยห้วยตามา</option>
+                <select id="filterStatus" onchange="renderRecordsTable()" class="border border-slate-700 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-900 text-white text-sm">
+                  <option value="">ทุกสถานะ</option>
+                  <option value="ปกติ">ปกติ</option>
+                  <option value="ยกเลิก">ยกเลิก</option>
                 </select>
               </div>
             </div>
@@ -508,29 +369,21 @@
               <table class="w-full text-left border-collapse">
                 <thead>
                   <tr class="bg-slate-900 text-slate-300 text-xs uppercase tracking-wider border-b border-slate-800">
-                    <th class="p-3.5 font-semibold">ลำดับ</th>
                     <th class="p-3.5 font-semibold">วันลงทะเบียน</th>
-                    <th class="p-3.5 font-semibold">เลขถังขยะ</th>
+                    <th class="p-3.5 font-semibold">เลขถัง</th>
                     <th class="p-3.5 font-semibold">ชื่อ - นามสกุล</th>
                     <th class="p-3.5 font-semibold">บ้านเลขที่</th>
-                    <th class="p-3.5 font-semibold">เบอร์โทร</th>
-                    <th class="p-3.5 font-semibold">หมู่ที่ / หมู่บ้าน</th>
-                    <th class="p-3.5 font-semibold">ประเภท / ชื่อหน่วยงาน</th>
-                    <th class="p-3.5 font-semibold text-right">ค่าเก็บขน</th>
-                    <th class="p-3.5 font-semibold text-right">ค่ากำจัด</th>
-                    <th class="p-3.5 font-semibold text-right">ส่วนลดคัดแยก</th>
+                    <th class="p-3.5 font-semibold">หมู่ที่</th>
+                    <th class="p-3.5 font-semibold">ประเภท</th>
                     <th class="p-3.5 font-semibold text-right">รวมทั้งสิ้น</th>
                     <th class="p-3.5 font-semibold text-center">สถานะ</th>
                     <th class="p-3.5 font-semibold text-center">จัดการ</th>
                   </tr>
                 </thead>
-                <tbody id="tableBody" class="divide-y divide-slate-800 text-sm"></tbody>
+                <tbody id="recordsTableBody" class="divide-y divide-slate-800 text-sm">
+                  <tr><td colspan="9" class="p-6 text-center text-slate-400">กำลังโหลดข้อมูล...</td></tr>
+                </tbody>
               </table>
-            </div>
-
-            <div id="paginationControls" class="mt-4 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-400">
-              <div id="paginationInfo">แสดง 0 - 0 จากทั้งหมด 0 รายการ</div>
-              <div id="paginationButtons" class="flex items-center gap-1.5"></div>
             </div>
           </div>
         </div>
@@ -538,31 +391,68 @@
         <!-- ANALYTICS PAGE -->
         <div id="page-analytics" class="page-content space-y-6 hidden">
           <div class="tech-card p-6 rounded-2xl">
-            <h2 class="text-lg font-bold text-white flex items-center gap-2 mb-1">
-              <i class="fa-solid fa-map-location-dot text-emerald-400"></i> สรุปข้อมูลแยกตามรายหมู่บ้าน (หมู่ 1 - 9)
-            </h2>
-            <p class="text-xs text-slate-400 mb-6">คลิกที่การ์ดหมู่บ้านเพื่อกรองดูข้อมูลเฉพาะหมู่นั้นๆ (นับเฉพาะสถานะปกติ ยกเว้นรายการยกเลิก)</p>
-            <div id="villageCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            <h3 class="font-bold text-white text-base mb-1">
+              <i class="fa-solid fa-map-location-dot text-emerald-400 mr-2"></i> สรุปรายหมู่บ้านทั้ง 9 หมู่บ้าน
+            </h3>
+            <p class="text-xs text-slate-400 mb-4">แสดงจำนวนผู้ใช้งานปกติและยอดรวมค่าบริการแยกตามหมู่บ้าน</p>
+            <div id="analyticsVillageCards" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
           </div>
         </div>
 
         <!-- HISTORY PAGE -->
         <div id="page-history" class="page-content space-y-6 hidden">
-          <div class="tech-card p-6 rounded-2xl">
-            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-5">
+          <div class="tech-card p-6 rounded-2xl space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                  <i class="fa-solid fa-clock-rotate-left text-emerald-400"></i> ประวัติการแก้ไข &amp; การยกเลิกการลงทะเบียน
-                </h2>
-                <p class="text-xs text-slate-400 mt-0.5">บันทึกอัตโนมัติทุกครั้งที่มีการแก้ไขหรือขอยกเลิกข้อมูลในระบบ</p>
+                <h3 class="font-bold text-white text-base">
+                  <i class="fa-solid fa-clock-rotate-left text-emerald-400 mr-2"></i> ประวัติการแก้ไข &amp; การยกเลิกลงทะเบียน
+                </h3>
+                <p class="text-xs text-slate-400">บันทึกอัตโนมัติทุกครั้งที่มีการแก้ไขหรือขอยกเลิกข้อมูลในระบบ</p>
               </div>
-              <button type="button" onclick="loadData(true)" class="bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-slate-700 px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+              <button type="button" onclick="loadData(true)" class="text-xs bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-500/30 px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 w-fit cursor-pointer">
                 <i class="fa-solid fa-rotate"></i> โหลดประวัติล่าสุด
               </button>
             </div>
 
+            <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center bg-slate-900/70 p-3.5 rounded-2xl border border-slate-800">
+              <div class="relative flex-1">
+                <i class="fa-solid fa-search absolute left-3.5 top-3 text-slate-400"></i>
+                <input
+                  type="text"
+                  id="historySearchInput"
+                  oninput="renderHistoryTable()"
+                  placeholder="ค้นหา วัน-เวลา, หมู่, เลขถัง, บ้านเลขที่, ชื่อ-นามสกุล, รายละเอียด/เหตุผล, ผู้ดำเนินการ..."
+                  class="w-full pl-10 pr-9 py-2 border border-slate-700 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-950 text-white text-sm"
+                >
+                <button
+                  type="button"
+                  id="clearHistorySearchBtn"
+                  onclick="clearHistorySearch()"
+                  title="ล้างคำค้นหา"
+                  class="hidden absolute right-2.5 top-2.5 text-slate-400 hover:text-white px-1.5 cursor-pointer"
+                >
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+
+              <select
+                id="historyActionFilter"
+                onchange="renderHistoryTable()"
+                class="border border-slate-700 rounded-xl px-3.5 py-2 outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-950 text-white text-sm"
+              >
+                <option value="">ทุกรายการ</option>
+                <option value="แก้ไขข้อมูล">แก้ไขข้อมูล</option>
+                <option value="ขอยกเลิกการลงทะเบียน">ขอยกเลิกการลงทะเบียน</option>
+                <option value="ลบข้อมูล">ลบข้อมูล</option>
+              </select>
+
+              <span id="historyCountBadge" class="text-xs text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-3 py-2 rounded-xl text-center shrink-0">
+                พบ 0 รายการ
+              </span>
+            </div>
+
             <div class="overflow-x-auto rounded-xl border border-slate-800">
-              <table class="w-full text-left border-collapse">
+              <table id="historyTable" class="w-full text-left border-collapse">
                 <thead>
                   <tr class="bg-slate-900 text-slate-300 text-xs uppercase tracking-wider border-b border-slate-800">
                     <th class="p-3.5 font-semibold">วัน-เวลาที่ทำรายการ</th>
@@ -570,14 +460,16 @@
                     <th class="p-3.5 font-semibold">หมู่</th>
                     <th class="p-3.5 font-semibold">เลขถัง</th>
                     <th class="p-3.5 font-semibold">บ้านเลขที่</th>
-                    <th class="p-3.5 font-semibold">ชื่อ-นามสกุล</th>
+                    <th class="p-3.5 font-semibold">ชื่อ - นามสกุล</th>
                     <th class="p-3.5 font-semibold">รายละเอียด / เหตุผล</th>
                     <th class="p-3.5 font-semibold">ผู้ดำเนินการ</th>
                     <th class="p-3.5 font-semibold">วันที่ยกเลิก</th>
                     <th class="p-3.5 font-semibold text-center">จัดการ</th>
                   </tr>
                 </thead>
-                <tbody id="historyTableBody" class="divide-y divide-slate-800 text-sm"></tbody>
+                <tbody id="historyTableBody" class="divide-y divide-slate-800 text-sm">
+                  <tr><td colspan="10" class="p-6 text-center text-slate-400">กำลังโหลดประวัติ...</td></tr>
+                </tbody>
               </table>
             </div>
           </div>
@@ -586,39 +478,43 @@
     </div>
   </div>
 
-  <!-- MODAL แก้ไขข้อมูล -->
-  <div id="editModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center z-50 p-4 overflow-y-auto">
-    <div class="tech-card rounded-3xl max-w-2xl w-full p-6 shadow-2xl my-8">
-      <div class="flex justify-between items-center border-b border-slate-800 pb-4 mb-4">
-        <h3 class="text-lg font-bold text-white"><i class="fa-solid fa-pen-to-square text-emerald-400 mr-2"></i> แก้ไขข้อมูลผู้ลงทะเบียน</h3>
-        <button type="button" onclick="closeEditModal()" class="text-slate-400 hover:text-white text-xl cursor-pointer">&times;</button>
+  <!-- หน้าต่างแก้ไขข้อมูล (Modal) -->
+  <div id="editModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="tech-card rounded-3xl max-w-2xl w-full p-6 md:p-8 shadow-2xl border border-emerald-500/40 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-5">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-pen-to-square text-amber-400"></i> แก้ไขข้อมูลผู้ลงทะเบียน
+        </h3>
+        <button type="button" onclick="closeEditModal()" class="text-slate-400 hover:text-white text-lg cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
       </div>
-      <form id="editForm" action="javascript:void(0)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <input type="hidden" id="editRowNumber">
-        <input type="hidden" id="editSheetName">
+
+      <form id="editForm" action="javascript:void(0)" onsubmit="submitEditRecord(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <input type="hidden" id="editRecordKey">
         <div>
-          <label class="block text-xs font-medium mb-1 text-slate-300">วันลงทะเบียน</label>
-          <input type="text" id="editRegDate" required class="w-full border border-slate-700 rounded-xl px-3 py-2 bg-slate-900 text-white text-sm">
+          <label class="block text-sm font-medium mb-1 text-slate-300">วันลงทะเบียน</label>
+          <input type="text" id="editRegDate" class="w-full border border-slate-700 rounded-xl px-3.5 py-2.5 bg-slate-900 text-white">
         </div>
         <div>
-          <label class="block text-xs font-medium mb-1 text-slate-300">เลขถังขยะ</label>
-          <input type="text" id="editBinId" class="w-full border border-slate-700 rounded-xl px-3 py-2 bg-slate-900 text-white text-sm">
+          <label class="block text-sm font-medium mb-1 text-slate-300">เลขถังขยะ</label>
+          <input type="text" id="editBinId" placeholder="เช่น 001/2568 หรือ -" class="w-full border border-slate-700 rounded-xl px-3.5 py-2.5 bg-slate-900 text-white">
         </div>
         <div>
-          <label class="block text-xs font-medium mb-1 text-slate-300">ชื่อ - นามสกุล</label>
-          <input type="text" id="editFullName" required class="w-full border border-slate-700 rounded-xl px-3 py-2 bg-slate-900 text-white text-sm">
+          <label class="block text-sm font-medium mb-1 text-slate-300">ชื่อ - นามสกุล *</label>
+          <input type="text" id="editFullName" required class="w-full border border-slate-700 rounded-xl px-3.5 py-2.5 bg-slate-900 text-white">
         </div>
         <div>
-          <label class="block text-xs font-medium mb-1 text-slate-300">เบอร์โทรศัพท์</label>
-          <input type="text" id="editPhone" class="w-full border border-slate-700 rounded-xl px-3 py-2 bg-slate-900 text-white text-sm">
+          <label class="block text-sm font-medium mb-1 text-slate-300">เบอร์โทรศัพท์</label>
+          <input type="tel" id="editPhone" class="w-full border border-slate-700 rounded-xl px-3.5 py-2.5 bg-slate-900 text-white">
         </div>
         <div>
-          <label class="block text-xs font-medium mb-1 text-slate-300">บ้านเลขที่</label>
-          <input type="text" id="editHouseNo" required class="w-full border border-slate-700 rounded-xl px-3 py-2 bg-slate-900 text-white text-sm">
+          <label class="block text-sm font-medium mb-1 text-slate-300">บ้านเลขที่ *</label>
+          <input type="text" id="editHouseNo" required class="w-full border border-slate-700 rounded-xl px-3.5 py-2.5 bg-slate-900 text-white">
         </div>
         <div>
-          <label class="block text-xs font-medium mb-1 text-slate-300">หมู่ที่ / หมู่บ้าน</label>
-          <select id="editVillage" required class="w-full border border-slate-700 rounded-xl px-3 py-2 bg-slate-900 text-white text-sm">
+          <label class="block text-sm font-medium mb-1 text-slate-300">หมู่ที่ / หมู่บ้าน *</label>
+          <select id="editVillage" required class="w-full border border-slate-700 rounded-xl px-3.5 py-2.5 bg-slate-900 text-white">
             <option value="หมู่ 1 บ้านห้วยขวาง">หมู่ 1 บ้านห้วยขวาง</option>
             <option value="หมู่ 2 บ้านนาปุ่ม">หมู่ 2 บ้านนาปุ่ม</option>
             <option value="หมู่ 3 บ้านหนองคาง">หมู่ 3 บ้านหนองคาง</option>
@@ -631,8 +527,8 @@
           </select>
         </div>
         <div>
-          <label class="block text-xs font-medium mb-1 text-slate-300">ประเภทผู้ลงทะเบียน</label>
-          <select id="editCustomerTypeSelect" onchange="toggleCustomTypeInput('edit')" class="w-full border border-slate-700 rounded-xl px-3 py-2 bg-slate-900 text-white text-sm">
+          <label class="block text-sm font-medium mb-1 text-slate-300">ประเภทผู้ลงทะเบียน</label>
+          <select id="editCustomerTypeSelect" onchange="toggleCustomTypeInput('edit')" class="w-full border border-slate-700 rounded-xl px-3.5 py-2.5 bg-slate-900 text-white">
             <option value="ครัวเรือน">1. ครัวเรือน</option>
             <option value="บริษัท/สำนักงาน/โรงงาน">2. บริษัท/สำนักงาน/โรงงาน</option>
             <option value="ร้านค้า/ร้านอาหาร">3. ร้านค้า/ร้านอาหาร</option>
@@ -642,664 +538,175 @@
             <option value="บ้านพัก/ห้องเช่า">7. บ้านพัก/ห้องเช่า</option>
             <option value="อื่นๆ">8. อื่นๆ</option>
           </select>
-          <input type="text" id="editCustomerTypeDetail" placeholder="ระบุรายละเอียด..." class="hidden mt-2 w-full border border-emerald-500/80 rounded-xl px-3 py-1.5 bg-slate-950 text-emerald-200 text-xs">
+          <input type="text" id="editCustomerTypeDetail" placeholder="ระบุรายละเอียดเพิ่มเติม..." class="hidden mt-2 w-full border border-emerald-500/80 rounded-xl px-3.5 py-2 bg-slate-950 text-emerald-200 text-sm">
         </div>
         <div>
-          <label class="block text-xs font-medium mb-1 text-slate-300">ค่าเก็บขน (บาท)</label>
-          <input type="number" id="editCollectionFee" oninput="calcFormTotal('edit')" class="w-full border border-slate-700 rounded-xl px-3 py-2 bg-slate-900 text-white text-sm">
-        </div>
-        <div>
-          <label class="block text-xs font-medium mb-1 text-slate-300">ค่ากำจัด (บาท)</label>
-          <input type="number" id="editDisposalFee" oninput="calcFormTotal('edit')" class="w-full border border-slate-700 rounded-xl px-3 py-2 bg-slate-900 text-white text-sm">
-        </div>
-        <div>
-          <label class="block text-xs font-medium mb-1 text-slate-300">ส่วนลดการคัดแยกขยะ (บาท)</label>
-          <input type="number" id="editSortDiscount" oninput="calcFormTotal('edit')" class="w-full border border-slate-700 rounded-xl px-3 py-2 bg-slate-900 text-white text-sm">
-        </div>
-        <div>
-          <label class="block text-xs font-medium mb-1 text-emerald-400">รวมทั้งสิ้น (บาท)</label>
-          <input type="number" id="editAmount" class="w-full border border-emerald-600/60 rounded-xl px-3 py-2 bg-slate-950 text-emerald-300 font-bold text-sm">
-        </div>
-        <div>
-          <label class="block text-xs font-medium mb-1 text-slate-300">สถานะ</label>
-          <select id="editStatus" class="w-full border border-slate-700 rounded-xl px-3 py-2 bg-slate-900 text-white text-sm">
+          <label class="block text-sm font-medium mb-1 text-slate-300">สถานะ</label>
+          <select id="editStatus" class="w-full border border-slate-700 rounded-xl px-3.5 py-2.5 bg-slate-900 text-white">
             <option value="ปกติ">ปกติ</option>
             <option value="ยกเลิก">ยกเลิก</option>
           </select>
         </div>
+        <div>
+          <label class="block text-sm font-medium mb-1 text-slate-300">ค่าเก็บขน (บาท)</label>
+          <input type="number" id="editCollectionFee" oninput="calcFormTotal('edit')" min="0" class="w-full border border-slate-700 rounded-xl px-3.5 py-2.5 bg-slate-900 text-white">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1 text-slate-300">ค่ากำจัด (บาท)</label>
+          <input type="number" id="editDisposalFee" oninput="calcFormTotal('edit')" min="0" class="w-full border border-slate-700 rounded-xl px-3.5 py-2.5 bg-slate-900 text-white">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1 text-slate-300">ส่วนลดการคัดแยกขยะ (บาท)</label>
+          <input type="number" id="editSortDiscount" oninput="calcFormTotal('edit')" min="0" class="w-full border border-slate-700 rounded-xl px-3.5 py-2.5 bg-slate-900 text-white">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1 text-emerald-400">รวมทั้งสิ้น (บาท)</label>
+          <input type="number" id="editAmount" class="w-full border border-emerald-600/60 rounded-xl px-3.5 py-2.5 bg-slate-950 text-emerald-300 font-bold">
+        </div>
         <div class="md:col-span-2">
-          <label class="block text-xs font-medium mb-1 text-amber-400">เหตุผลในการแก้ไข *</label>
-          <input type="text" id="editReason" required placeholder="ระบุสาเหตุที่แก้ไขข้อมูล..." class="w-full border border-slate-700 rounded-xl px-3 py-2 bg-slate-900 text-white text-sm">
+          <label class="block text-sm font-medium mb-1 text-amber-300">รายละเอียดการแก้ไข (บันทึกประวัติ)</label>
+          <input type="text" id="editDetailNote" placeholder="เช่น แก้ไขเลขถัง / แก้ไขยอดเงิน / แก้ไขชื่อ..." class="w-full border border-slate-700 rounded-xl px-3.5 py-2.5 bg-slate-900 text-white">
         </div>
         <div class="md:col-span-2 flex justify-end gap-2 mt-2">
-          <button type="button" onclick="closeEditModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 text-sm cursor-pointer">ยกเลิก</button>
-          <button type="submit" id="btnSaveEdit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm cursor-pointer">บันทึกการแก้ไข</button>
+          <button type="button" onclick="closeEditModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold cursor-pointer">
+            ยกเลิก
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-semibold cursor-pointer">
+            <i class="fa-solid fa-check mr-1"></i> บันทึกการแก้ไข
+          </button>
         </div>
       </form>
-    </div>
-  </div>
-
-  <!-- MODAL ยกเลิกการลงทะเบียน -->
-  <div id="cancelModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
-    <div class="tech-card rounded-3xl max-w-md w-full p-6 shadow-2xl border-rose-500/40">
-      <div class="flex justify-between items-center border-b border-slate-800 pb-3 mb-4">
-        <h3 class="text-lg font-bold text-rose-400"><i class="fa-solid fa-ban mr-2"></i> ยกเลิกการลงทะเบียน</h3>
-        <button type="button" onclick="closeCancelModal()" class="text-slate-400 hover:text-white text-xl cursor-pointer">&times;</button>
-      </div>
-      <form id="cancelForm" action="javascript:void(0)" class="space-y-4">
-        <input type="hidden" id="cancelRowNumber">
-        <input type="hidden" id="cancelSheetName">
-        <input type="hidden" id="cancelVillage">
-        <input type="hidden" id="cancelBinId">
-        <input type="hidden" id="cancelHouseNo">
-        <input type="hidden" id="cancelFullName">
-        <div class="bg-slate-900 p-3 rounded-xl border border-slate-800 text-sm">
-          <span class="text-slate-400">ผู้ลงทะเบียน:</span> <strong id="cancelTargetDisplay" class="text-white">-</strong>
-        </div>
-        <div>
-          <label class="block text-xs font-medium mb-1 text-slate-300">วันที่ยกเลิก *</label>
-          <input type="text" id="cancelDateInput" required placeholder="เช่น 1.12.2569" class="w-full border border-slate-700 rounded-xl px-3 py-2 bg-slate-900 text-white text-sm">
-        </div>
-        <div>
-          <label class="block text-xs font-medium mb-1 text-slate-300">เหตุผลในการขอยกเลิก *</label>
-          <textarea id="cancelReasonInput" required rows="3" placeholder="เช่น ย้ายออก / เลิกกิจการ / รวมถัง..." class="w-full border border-slate-700 rounded-xl px-3 py-2 bg-slate-900 text-white text-sm"></textarea>
-        </div>
-        <div class="flex justify-end gap-2">
-          <button type="button" onclick="closeCancelModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-sm cursor-pointer">ปิด</button>
-          <button type="submit" id="btnConfirmCancel" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-sm cursor-pointer">ยืนยันยกเลิก</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL ดูรายละเอียดข้อมูลที่มา -->
-  <div id="sourceModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
-    <div class="tech-card rounded-3xl max-w-5xl w-full p-6 shadow-2xl max-h-[88vh] flex flex-col">
-      <div class="flex justify-between items-center border-b border-slate-800 pb-3 mb-4">
-        <div>
-          <h3 id="sourceModalTitle" class="text-lg font-bold text-emerald-400">รายละเอียดข้อมูลที่มา</h3>
-          <p id="sourceModalSubtitle" class="text-xs text-slate-400 mt-0.5"></p>
-        </div>
-        <button type="button" onclick="closeSourceModal()" class="text-slate-400 hover:text-white text-2xl cursor-pointer">&times;</button>
-      </div>
-      <div class="overflow-auto rounded-xl border border-slate-800 flex-1">
-        <table class="w-full text-left border-collapse text-xs">
-          <thead class="sticky top-0 bg-slate-900 text-slate-300 uppercase border-b border-slate-800">
-            <tr>
-              <th class="p-3">ลำดับ</th>
-              <th class="p-3">วันลงทะเบียน</th>
-              <th class="p-3">เลขถังขยะ</th>
-              <th class="p-3">ชื่อ - นามสกุล</th>
-              <th class="p-3">บ้านเลขที่</th>
-              <th class="p-3">เบอร์โทร</th>
-              <th class="p-3">หมู่ที่ / หมู่บ้าน</th>
-              <th class="p-3">ประเภท</th>
-              <th class="p-3 text-right">ค่าเก็บขน</th>
-              <th class="p-3 text-right">ค่ากำจัด</th>
-              <th class="p-3 text-right">ส่วนลด</th>
-              <th class="p-3 text-right">รวมทั้งสิ้น</th>
-              <th class="p-3 text-center">สถานะ</th>
-            </tr>
-          </thead>
-          <tbody id="sourceModalBody" class="divide-y divide-slate-800"></tbody>
-        </table>
-      </div>
     </div>
   </div>
 
   <script>
-    // URL ของ Google Apps Script Web App ล่าสุด
-    const API_URL = "https://script.google.com/macros/s/AKfycbw01amYiV8v-fau5VFqOYg1s_ew7WPCW4vRM_Yp0tZ0LAQsUsO4_jw0VnSeva9aHD8N/exec";
-
-    const VILLAGES = [
-      { num: "1", name: "หมู่ 1 บ้านห้วยขวาง" },
-      { num: "2", name: "หมู่ 2 บ้านนาปุ่ม" },
-      { num: "3", name: "หมู่ 3 บ้านหนองคาง" },
-      { num: "4", name: "หมู่ 4 บ้านหนองหญ้าปล้อง" },
-      { num: "5", name: "หมู่ 5 บ้านลาดวิถี" },
-      { num: "6", name: "หมู่ 6 บ้านเขาโป่ง" },
-      { num: "7", name: "หมู่ 7 บ้านหนองกลางดง" },
-      { num: "8", name: "หมู่ 8 บ้านเกาะนาน้อย" },
-      { num: "9", name: "หมู่ 9 บ้านเขาน้อยห้วยตามา" }
-    ];
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbw01amYiV8v-fau5VFqOYg1s_ew7WPCW4vRM_Yp0tZ0LAQsUsO4_jw0VnSeva9aHD8N/exec";
 
     const ROLE_PASSWORDS = {
       "ระบบฉัน": "032684111",
       "ระบบเธอ": "032684112"
     };
 
-    let allRecords = [];
-    let allLogs = [];
-    let currentPage = 1;
-    const rowsPerPage = 25;
-    let searchTimer = null;
+    const VILLAGES = [
+      "หมู่ 1 บ้านห้วยขวาง",
+      "หมู่ 2 บ้านนาปุ่ม",
+      "หมู่ 3 บ้านหนองคาง",
+      "หมู่ 4 บ้านหนองหญ้าปล้อง",
+      "หมู่ 5 บ้านลาดวิถี",
+      "หมู่ 6 บ้านเขาโป่ง",
+      "หมู่ 7 บ้านหนองกลางดง",
+      "หมู่ 8 บ้านเกาะนาน้อย",
+      "หมู่ 9 บ้านเขาน้อยห้วยตามา"
+    ];
+
+    let appData = {
+      records: [],
+      summary: {},
+      logs: []
+    };
+
+    const PAGE_TITLES = {
+      dashboard: "ภาพรวมระบบ (Dashboard)",
+      management: "ลงทะเบียน & รายชื่อทั้งหมด",
+      analytics: "สรุปรายหมู่บ้าน",
+      history: "ประวัติแก้ไข & ยกเลิก"
+    };
+
+    function formatExactText(val) {
+      if (val === null || val === undefined) return "";
+      return String(val).trim();
+    }
+
+    function formatBinText(val) {
+      const s = formatExactText(val);
+      if (!s || s === "-" || s.toLowerCase() === "null" || s.toLowerCase() === "undefined") {
+        return "-";
+      }
+      return s;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
     function togglePasswordVisibility() {
       const input = document.getElementById("adminPassword");
       const icon = document.getElementById("passEyeIcon");
+      if (!input || !icon) return;
       if (input.type === "password") {
         input.type = "text";
-        icon.className = "fa-solid fa-eye-slash";
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
       } else {
         input.type = "password";
-        icon.className = "fa-solid fa-eye";
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
       }
     }
 
     function handleLogin() {
-      const role = document.getElementById("adminRole").value;
-      const pass = document.getElementById("adminPassword").value.trim();
+      const roleSelect = document.getElementById("adminRole");
+      const passInput = document.getElementById("adminPassword");
       const errBox = document.getElementById("loginError");
-      const expectedPass = ROLE_PASSWORDS[role];
+      const role = roleSelect ? roleSelect.value : "ระบบฉัน";
+      const pass = passInput ? passInput.value.trim() : "";
 
-      if (!pass || pass !== expectedPass) {
-        errBox.classList.remove("hidden");
+      if (!pass || ROLE_PASSWORDS[role] !== pass) {
+        if (errBox) {
+          errBox.textContent = "รหัสผ่านไม่ถูกต้อง กรุณาตรวจสอบสิทธิ์ผู้ใช้งานและรหัสผ่านอีกครั้ง";
+          errBox.classList.remove("hidden");
+        }
         return;
       }
 
-      errBox.classList.add("hidden");
-      sessionStorage.setItem("silaloy_admin_role", role);
-      document.getElementById("currentRoleDisplay").textContent = role;
+      if (errBox) errBox.classList.add("hidden");
       document.getElementById("loginOverlay").classList.add("hidden");
       document.getElementById("mainAppContent").classList.remove("hidden");
+      document.getElementById("currentRoleDisplay").textContent = role;
+      sessionStorage.setItem("silaloy_role", role);
       loadData(true);
     }
 
     function logout() {
-      sessionStorage.removeItem("silaloy_admin_role");
+      sessionStorage.removeItem("silaloy_role");
       document.getElementById("adminPassword").value = "";
       document.getElementById("mainAppContent").classList.add("hidden");
       document.getElementById("loginOverlay").classList.remove("hidden");
     }
 
-    window.addEventListener("DOMContentLoaded", () => {
-      const savedRole = sessionStorage.getItem("silaloy_admin_role");
-      if (savedRole && ROLE_PASSWORDS[savedRole]) {
-        document.getElementById("adminRole").value = savedRole;
-        document.getElementById("currentRoleDisplay").textContent = savedRole;
-        document.getElementById("loginOverlay").classList.add("hidden");
-        document.getElementById("mainAppContent").classList.remove("hidden");
-        loadData(true);
-      }
-    });
-
-    function switchPage(pageId) {
+    function switchPage(page) {
       document.querySelectorAll(".page-content").forEach(el => el.classList.add("hidden"));
-      document.getElementById("page-" + pageId).classList.remove("hidden");
+      const targetPage = document.getElementById(`page-${page}`);
+      if (targetPage) targetPage.classList.remove("hidden");
 
       document.querySelectorAll(".nav-btn").forEach(btn => {
-        btn.className = "nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition text-slate-400 hover:bg-slate-800 hover:text-white cursor-pointer";
+        btn.classList.remove("bg-emerald-600", "text-white", "shadow-lg", "shadow-emerald-600/20");
+        btn.classList.add("text-slate-400");
       });
-      const activeBtn = document.getElementById("menu-" + pageId);
+      const activeBtn = document.getElementById(`menu-${page}`);
       if (activeBtn) {
-        activeBtn.className = "nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition bg-emerald-600 text-white shadow-lg shadow-emerald-600/20 cursor-pointer";
+        activeBtn.classList.remove("text-slate-400");
+        activeBtn.classList.add("bg-emerald-600", "text-white", "shadow-lg", "shadow-emerald-600/20");
       }
 
-      const titles = {
-        dashboard: "ภาพรวมระบบ (Dashboard)",
-        management: "ลงทะเบียน & รายชื่อทั้งหมด",
-        analytics: "สรุปข้อมูลรายหมู่บ้าน",
-        history: "ประวัติการแก้ไข & การยกเลิก"
-      };
-      document.getElementById("pageTitle").textContent = titles[pageId] || "ระบบจัดการขยะ";
-    }
+      const titleEl = document.getElementById("pageTitle");
+      if (titleEl && PAGE_TITLES[page]) titleEl.textContent = PAGE_TITLES[page];
 
-    function setSyncState(syncing, success = true) {
-      const bar = document.getElementById("loadingBar");
-      const statusText = document.getElementById("connectionStatusText");
-      const dbStatus = document.getElementById("dbStatusText");
-
-      if (syncing) {
-        bar.classList.remove("hidden");
-        statusText.textContent = "SYNCING...";
-        statusText.className = "text-sm font-bold text-amber-400";
-      } else {
-        bar.classList.add("hidden");
-        if (success) {
-          statusText.textContent = "ONLINE • SYNCED";
-          statusText.className = "text-sm font-bold text-emerald-400";
-          dbStatus.innerHTML = '<i class="fa-solid fa-circle-check"></i> เชื่อมต่อชีตล่าสุดแล้ว';
-          dbStatus.className = "text-sm font-bold text-emerald-400 mt-0.5";
-        } else {
-          statusText.textContent = "SYNC ERROR";
-          statusText.className = "text-sm font-bold text-rose-400";
-          dbStatus.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> ซิงค์ไม่สำเร็จ';
-          dbStatus.className = "text-sm font-bold text-rose-400 mt-0.5";
-        }
-      }
-    }
-
-    async function loadData(forceFresh = false) {
-      setSyncState(true);
-      try {
-        const fetchUrl = API_URL + (forceFresh ? ("?t=" + Date.now()) : "");
-        const res = await fetch(fetchUrl, { cache: "no-store" });
-        const json = await res.json();
-
-        if (json.status === "success") {
-          allRecords = Array.isArray(json.data) ? json.data : [];
-          allLogs = Array.isArray(json.logs) ? json.logs : [];
-          updateDashboard();
-          renderTable();
-          renderVillageCards();
-          renderHistoryTable();
-          setSyncState(false, true);
-        } else {
-          console.error("API Error:", json.message);
-          setSyncState(false, false);
-        }
-      } catch (err) {
-        console.error("Fetch Error:", err);
-        setSyncState(false, false);
-      }
-    }
-
-    function countBinsInStr(binStr) {
-      const s = String(binStr || "").trim();
-      if (!s || s === "-" || s.toLowerCase() === "none") return 1;
-      const parts = s.split(/[,،]+/).map(x => x.trim()).filter(Boolean);
-      return parts.length > 0 ? parts.length : 1;
-    }
-
-    function isNoBin(binStr) {
-      const s = String(binStr || "").trim();
-      return !s || s === "-" || s.toLowerCase() === "none";
-    }
-
-    function updateDashboard() {
-      const activeRecords = allRecords.filter(r => r.status !== "ยกเลิก");
-      const cancelRecords = allRecords.filter(r => r.status === "ยกเลิก");
-      const editLogs = allLogs.filter(l => String(l.actionType || "").includes("แก้ไข"));
-
-      const households = activeRecords.filter(r => String(r.customerType || "").trim() === "ครัวเรือน");
-      const establishments = activeRecords.filter(r => String(r.customerType || "").trim() !== "ครัวเรือน");
-
-      let totalBinsAll = 0;
-      let totalNoBin = 0;
-      let totalAmount = 0;
-      let sumCollect = 0;
-      let sumDisposal = 0;
-      let sumDiscount = 0;
-
-      const binMap = {};
-      const yearCounts = { "2568": 0, "2569": 0 };
-      let oldBinsCount = 0;
-
-      activeRecords.forEach(r => {
-        const bCount = countBinsInStr(r.binId);
-        totalBinsAll += bCount;
-        if (isNoBin(r.binId)) {
-          totalNoBin += 1;
-        } else {
-          const cleanB = String(r.binId).trim();
-          if (!binMap[cleanB]) binMap[cleanB] = [];
-          binMap[cleanB].push(r);
-
-          const yearMatches = cleanB.match(/25\d{2}/g);
-          if (yearMatches && yearMatches.length > 0) {
-            const yr = yearMatches[yearMatches.length - 1];
-            if (Number(yr) >= 2568) {
-              yearCounts[yr] = (yearCounts[yr] || 0) + bCount;
-            } else {
-              oldBinsCount += bCount;
-            }
-          } else {
-            oldBinsCount += bCount;
-          }
-        }
-
-        totalAmount += Number(r.amount || 0);
-        sumCollect += Number(r.collectFee || 0);
-        sumDisposal += Number(r.disposalFee || 0);
-        sumDiscount += Number(r.discount || 0);
-      });
-
-      const sharedBinGroups = Object.entries(binMap).filter(([k, list]) => list.length > 1);
-      const sharedRecordsCount = sharedBinGroups.reduce((acc, [, list]) => acc + list.length, 0);
-
-      document.getElementById("statTotalHouseholds").textContent = households.length.toLocaleString() + " ราย";
-      document.getElementById("statTotalEstablishments").textContent = establishments.length.toLocaleString() + " แห่ง";
-      document.getElementById("statTotalBinsAllTypes").textContent = totalBinsAll.toLocaleString() + " ใบ";
-      document.getElementById("statTotalAmount").textContent = "฿" + totalAmount.toLocaleString();
-      document.getElementById("statTotalActive").textContent = activeRecords.length.toLocaleString();
-
-      document.getElementById("sumCollectionFee").textContent = "฿" + sumCollect.toLocaleString();
-      document.getElementById("sumDisposalFee").textContent = "฿" + sumDisposal.toLocaleString();
-      document.getElementById("sumSortDiscount").textContent = "฿" + sumDiscount.toLocaleString();
-      document.getElementById("sumEditOnly").textContent = editLogs.length.toLocaleString() + " ครั้ง";
-      document.getElementById("sumCancelOnly").textContent = cancelRecords.length.toLocaleString() + " รายการ";
-
-      document.getElementById("badgeTotalBins").textContent = totalBinsAll.toLocaleString();
-      document.getElementById("badgeNoBin").textContent = totalNoBin.toLocaleString();
-      document.getElementById("badgeSharedBin").textContent = sharedRecordsCount.toLocaleString();
-
-      const binCardsEl = document.getElementById("binBreakdownCards");
-      let binCardsHtml = `
-        <button type="button" onclick="openSourceModal('NO_BIN')" class="bg-slate-900/90 hover:border-amber-500/60 border border-slate-800 p-3.5 rounded-xl text-left cursor-pointer">
-          <p class="text-xs text-slate-400">ไม่มีเลขถัง (-)</p>
-          <p class="text-lg font-bold text-amber-300 mt-1">${totalNoBin.toLocaleString()} ใบ</p>
-        </button>
-      `;
-      Object.keys(yearCounts).sort().forEach(yr => {
-        binCardsHtml += `
-          <button type="button" onclick="openSourceModal('BIN_YEAR:${yr}')" class="bg-slate-900/90 hover:border-emerald-500/60 border border-slate-800 p-3.5 rounded-xl text-left cursor-pointer">
-            <p class="text-xs text-slate-400">ถังปี พ.ศ. ${yr}</p>
-            <p class="text-lg font-bold text-emerald-400 mt-1">${yearCounts[yr].toLocaleString()} ใบ</p>
-          </button>
-        `;
-      });
-      binCardsHtml += `
-        <button type="button" onclick="openSourceModal('BIN_OLD')" class="bg-slate-900/90 hover:border-cyan-500/60 border border-slate-800 p-3.5 rounded-xl text-left cursor-pointer">
-          <p class="text-xs text-slate-400">ถังเก่า / ไม่ระบุปี</p>
-          <p class="text-lg font-bold text-cyan-300 mt-1">${oldBinsCount.toLocaleString()} ใบ</p>
-        </button>
-      `;
-      binCardsEl.innerHTML = binCardsHtml;
-
-      const sharedListEl = document.getElementById("sharedBinGroupsList");
-      if (sharedBinGroups.length === 0) {
-        sharedListEl.innerHTML = '<div class="text-slate-400">ไม่มีข้อมูลถังร่วม</div>';
-      } else {
-        sharedListEl.innerHTML = sharedBinGroups.map(([binNo, users]) => {
-          const names = users.map(u => `${u.fullName} (บ้านเลขที่ ${u.houseNo} ${u.village})`).join(" • ");
-          return `
-            <div class="bg-slate-950/80 border border-cyan-500/20 p-3 rounded-xl">
-              <div class="font-bold text-cyan-300">เลขถัง: ${binNo} (${users.length} รายร่วมกัน)</div>
-              <div class="text-slate-300 mt-1 leading-relaxed">${names}</div>
-            </div>
-          `;
-        }).join("");
-      }
-
-      const typeCategories = [
-        "ครัวเรือน",
-        "บริษัท/สำนักงาน/โรงงาน",
-        "ร้านค้า/ร้านอาหาร",
-        "อนามัย",
-        "โรงเรียน",
-        "วัด",
-        "บ้านพัก/ห้องเช่า",
-        "อื่นๆ"
-      ];
-      const typeCardsEl = document.getElementById("typeBreakdownCards");
-      typeCardsEl.innerHTML = typeCategories.map(cat => {
-        const count = activeRecords.filter(r => {
-          const t = String(r.customerType || "").trim();
-          if (cat === "อื่นๆ") {
-            return !typeCategories.slice(0, 7).some(k => t.includes(k));
-          }
-          return t.includes(cat);
-        }).length;
-        return `
-          <button type="button" onclick="openSourceModal('TYPE:${cat}')" class="bg-slate-900/90 hover:border-emerald-500/50 border border-slate-800 p-3.5 rounded-xl text-left cursor-pointer">
-            <p class="text-xs text-slate-400 truncate">${cat}</p>
-            <p class="text-lg font-bold text-white mt-1">${count.toLocaleString()} ราย</p>
-          </button>
-        `;
-      }).join("");
-
-      const tbody = document.getElementById("dashboardVillageSummaryBody");
-      let sumAllItems = 0, sumAllHouse = 0, sumAllEst = 0, sumAllNoBin = 0, sumAllShared = 0, sumAllBins = 0, sumAllMoney = 0;
-
-      const rowsHtml = VILLAGES.map(v => {
-        const vRecs = activeRecords.filter(r => String(r.villageNum) === v.num);
-        const vItems = vRecs.length;
-        const vHouse = vRecs.filter(r => String(r.customerType || "").trim() === "ครัวเรือน").length;
-        const vEst = vRecs.filter(r => String(r.customerType || "").trim() !== "ครัวเรือน").length;
-        const vNoBin = vRecs.filter(r => isNoBin(r.binId)).length;
-
-        const vBinMap = {};
-        let vBins = 0;
-        let vMoney = 0;
-        vRecs.forEach(r => {
-          vBins += countBinsInStr(r.binId);
-          vMoney += Number(r.amount || 0);
-          if (!isNoBin(r.binId)) {
-            const b = String(r.binId).trim();
-            vBinMap[b] = (vBinMap[b] || 0) + 1;
-          }
-        });
-        const vSharedGroups = Object.values(vBinMap).filter(c => c > 1).length;
-
-        sumAllItems += vItems;
-        sumAllHouse += vHouse;
-        sumAllEst += vEst;
-        sumAllNoBin += vNoBin;
-        sumAllShared += vSharedGroups;
-        sumAllBins += vBins;
-        sumAllMoney += vMoney;
-
-        return `
-          <tr class="hover:bg-slate-900/60 transition">
-            <td class="p-3.5 font-semibold text-white">${v.name}</td>
-            <td class="p-3.5 text-center font-bold text-emerald-300">${vItems.toLocaleString()}</td>
-            <td class="p-3.5 text-center text-slate-300">${vHouse.toLocaleString()}</td>
-            <td class="p-3.5 text-center text-cyan-300">${vEst.toLocaleString()}</td>
-            <td class="p-3.5 text-center text-amber-300">${vNoBin.toLocaleString()}</td>
-            <td class="p-3.5 text-center text-slate-300">${vSharedGroups.toLocaleString()}</td>
-            <td class="p-3.5 text-center font-semibold text-teal-300">${vBins.toLocaleString()}</td>
-            <td class="p-3.5 text-right font-bold text-emerald-400">฿${vMoney.toLocaleString()}</td>
-          </tr>
-        `;
-      }).join("");
-
-      const totalRowHtml = `
-        <tr class="bg-emerald-950/40 font-bold text-white border-t-2 border-emerald-500/40">
-          <td class="p-3.5 text-emerald-300">รวมทั้งสิ้น (หมู่ 1 - 9)</td>
-          <td class="p-3.5 text-center text-emerald-300 text-base">${sumAllItems.toLocaleString()}</td>
-          <td class="p-3.5 text-center">${sumAllHouse.toLocaleString()}</td>
-          <td class="p-3.5 text-center text-cyan-300">${sumAllEst.toLocaleString()}</td>
-          <td class="p-3.5 text-center text-amber-300">${sumAllNoBin.toLocaleString()}</td>
-          <td class="p-3.5 text-center">${sumAllShared.toLocaleString()}</td>
-          <td class="p-3.5 text-center text-teal-300">${sumAllBins.toLocaleString()}</td>
-          <td class="p-3.5 text-right text-emerald-300 text-base">฿${sumAllMoney.toLocaleString()}</td>
-        </tr>
-      `;
-      tbody.innerHTML = rowsHtml + totalRowHtml;
-
-      const chartContainer = document.getElementById("verticalBarChartContainer");
-      const vCounts = VILLAGES.map(v => activeRecords.filter(r => String(r.villageNum) === v.num).length);
-      const maxCount = Math.max(...vCounts, 1);
-
-      chartContainer.innerHTML = VILLAGES.map((v, idx) => {
-        const cnt = vCounts[idx];
-        const heightPct = Math.max(Math.round((cnt / maxCount) * 100), 4);
-        return `
-          <div class="flex flex-col items-center justify-end h-full gap-1.5">
-            <span class="text-[11px] font-bold text-emerald-300">${cnt}</span>
-            <div class="w-full max-w-[36px] bg-gradient-to-t from-emerald-600 to-cyan-400 rounded-t-lg transition-all duration-500" style="height: ${heightPct}%"></div>
-            <span class="text-[11px] text-slate-400">ม.${v.num}</span>
-          </div>
-        `;
-      }).join("");
-
-      const totalAct = activeRecords.length || 1;
-      const pctH = Math.round((households.length / totalAct) * 100);
-      const pctE = activeRecords.length > 0 ? (100 - pctH) : 0;
-      document.getElementById("pctHouseholds").textContent = pctH + "% (" + households.length.toLocaleString() + " ราย)";
-      document.getElementById("barHouseholds").style.width = pctH + "%";
-      document.getElementById("pctEstablishments").textContent = pctE + "% (" + establishments.length.toLocaleString() + " แห่ง)";
-      document.getElementById("barEstablishments").style.width = pctE + "%";
-
-      const priceMap = {};
-      activeRecords.forEach(r => {
-        const amt = Number(r.amount || 0);
-        priceMap[amt] = (priceMap[amt] || 0) + 1;
-      });
-      const priceContainer = document.getElementById("priceBreakdownContainer");
-      const sortedPrices = Object.keys(priceMap).map(Number).sort((a, b) => a - b);
-      if (sortedPrices.length === 0) {
-        priceContainer.innerHTML = '<div class="col-span-full text-center text-slate-400 text-sm py-4">ไม่มีข้อมูลค่าบริการ</div>';
-      } else {
-        priceContainer.innerHTML = sortedPrices.map(p => `
-          <button type="button" onclick="openSourceModal('PRICE:${p}')" class="bg-slate-900/90 hover:border-emerald-500/60 border border-slate-800 p-3.5 rounded-xl text-left cursor-pointer">
-            <p class="text-xs text-slate-400">อัตรา ฿${p.toLocaleString()}</p>
-            <p class="text-lg font-bold text-emerald-400 mt-1">${priceMap[p].toLocaleString()} ราย</p>
-          </button>
-        `).join("");
-      }
-    }
-
-    function scheduleTableRender() {
-      clearTimeout(searchTimer);
-      searchTimer = setTimeout(() => {
-        currentPage = 1;
-        renderTable();
-      }, 200);
-    }
-
-    function renderTable() {
-      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-      const fType = document.getElementById("filterCustomerType").value;
-      const fVillage = document.getElementById("filterVillage").value;
-
-      const filtered = allRecords.filter(r => {
-        if (fVillage && r.villageFull !== fVillage) return false;
-        if (fType) {
-          const t = String(r.customerType || "").trim();
-          if (fType === "อื่นๆ") {
-            const known = ["ครัวเรือน", "บริษัท/สำนักงาน/โรงงาน", "ร้านค้า/ร้านอาหาร", "อนามัย", "โรงเรียน", "วัด", "บ้านพัก/ห้องเช่า"];
-            if (known.some(k => t.includes(k))) return false;
-          } else if (!t.includes(fType)) {
-            return false;
-          }
-        }
-        if (q) {
-          const hay = [r.regDate, r.binId, r.fullName, r.houseNo, r.phone, r.villageFull, r.customerType, r.status].join(" ").toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-
-      const totalRows = filtered.length;
-      const totalPages = Math.max(1, Math.ceil(totalRows / rowsPerPage));
-      if (currentPage > totalPages) currentPage = totalPages;
-
-      const startIdx = (currentPage - 1) * rowsPerPage;
-      const endIdx = Math.min(startIdx + rowsPerPage, totalRows);
-      const pageItems = filtered.slice(startIdx, endIdx);
-
-      const tbody = document.getElementById("tableBody");
-      if (pageItems.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="14" class="p-6 text-center text-slate-400">ไม่พบข้อมูลที่ตรงกับเงื่อนไข</td></tr>';
-      } else {
-        tbody.innerHTML = pageItems.map((r, i) => {
-          const isCanceled = r.status === "ยกเลิก";
-          const statusBadge = isCanceled
-            ? '<span class="px-2.5 py-1 rounded-full text-xs bg-rose-500/20 text-rose-300 border border-rose-500/40">ยกเลิก</span>'
-            : '<span class="px-2.5 py-1 rounded-full text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">ปกติ</span>';
-
-          const safeItem = JSON.stringify(r).replace(/'/g, "&#39;");
-
-          return `
-            <tr class="hover:bg-slate-900/70 transition ${isCanceled ? 'opacity-60' : ''}">
-              <td class="p-3 text-slate-400">${startIdx + i + 1}</td>
-              <td class="p-3 whitespace-nowrap">${r.regDate}</td>
-              <td class="p-3 font-mono text-emerald-300 whitespace-nowrap">${r.binId}</td>
-              <td class="p-3 font-semibold text-white">${r.fullName}</td>
-              <td class="p-3 whitespace-nowrap">${r.houseNo}</td>
-              <td class="p-3 whitespace-nowrap text-slate-300">${r.phone}</td>
-              <td class="p-3 whitespace-nowrap text-slate-300">${r.villageFull}</td>
-              <td class="p-3 text-slate-300">${r.customerType}</td>
-              <td class="p-3 text-right">${Number(r.collectFee || 0).toLocaleString()}</td>
-              <td class="p-3 text-right">${Number(r.disposalFee || 0).toLocaleString()}</td>
-              <td class="p-3 text-right text-lime-300">${Number(r.discount || 0).toLocaleString()}</td>
-              <td class="p-3 text-right font-bold text-emerald-400">฿${Number(r.amount || 0).toLocaleString()}</td>
-              <td class="p-3 text-center">${statusBadge}</td>
-              <td class="p-3 text-center whitespace-nowrap space-x-1">
-                <button type="button" onclick='openEditModal(${safeItem})' class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs cursor-pointer" title="แก้ไข">
-                  <i class="fa-solid fa-pen"></i>
-                </button>
-                ${!isCanceled ? `
-                  <button type="button" onclick='openCancelModal(${safeItem})' class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 text-xs cursor-pointer" title="ยกเลิก">
-                    <i class="fa-solid fa-ban"></i>
-                  </button>
-                ` : ''}
-                <button type="button" onclick='deleteRecord(${safeItem})' class="px-2.5 py-1 rounded-lg bg-slate-700/70 hover:bg-red-900/80 text-slate-300 hover:text-red-200 border border-slate-600 text-xs cursor-pointer" title="ลบถาวร">
-                  <i class="fa-solid fa-trash"></i>
-                </button>
-              </td>
-            </tr>
-          `;
-        }).join("");
-      }
-
-      document.getElementById("paginationInfo").textContent = totalRows === 0
-        ? "แสดง 0 - 0 จากทั้งหมด 0 รายการ"
-        : `แสดง ${startIdx + 1} - ${endIdx} จากทั้งหมด ${totalRows.toLocaleString()} รายการ`;
-
-      const btnWrap = document.getElementById("paginationButtons");
-      btnWrap.innerHTML = `
-        <button type="button" onclick="changePage(-1)" ${currentPage <= 1 ? "disabled" : ""} class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 disabled:opacity-40 cursor-pointer">ก่อนหน้า</button>
-        <span class="px-2 text-slate-300">หน้า ${currentPage} / ${totalPages}</span>
-        <button type="button" onclick="changePage(1)" ${currentPage >= totalPages ? "disabled" : ""} class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 disabled:opacity-40 cursor-pointer">ถัดไป</button>
-      `;
-    }
-
-    function changePage(delta) {
-      currentPage += delta;
-      renderTable();
-    }
-
-    function renderVillageCards() {
-      const activeRecords = allRecords.filter(r => r.status !== "ยกเลิก");
-      const grid = document.getElementById("villageCardsGrid");
-      grid.innerHTML = VILLAGES.map(v => {
-        const vRecs = activeRecords.filter(r => String(r.villageNum) === v.num);
-        const totalMoney = vRecs.reduce((s, r) => s + Number(r.amount || 0), 0);
-        const totalBins = vRecs.reduce((s, r) => s + countBinsInStr(r.binId), 0);
-        return `
-          <button type="button" onclick="filterByVillageCard('${v.name}')" class="bg-slate-900/90 hover:border-emerald-500/60 border border-slate-800 p-5 rounded-2xl text-left transition cursor-pointer">
-            <div class="flex justify-between items-start">
-              <h3 class="font-bold text-white text-base">${v.name}</h3>
-              <span class="px-2.5 py-1 rounded-full text-xs bg-emerald-500/20 text-emerald-300 font-semibold">${vRecs.length.toLocaleString()} ราย</span>
-            </div>
-            <div class="mt-4 flex justify-between text-xs text-slate-400">
-              <span>จำนวนถัง: <strong class="text-teal-300">${totalBins.toLocaleString()} ใบ</strong></span>
-              <span>ยอดรวม: <strong class="text-emerald-400">฿${totalMoney.toLocaleString()}</strong></span>
-            </div>
-          </button>
-        `;
-      }).join("");
-    }
-
-    function filterByVillageCard(villageFullName) {
-      document.getElementById("filterVillage").value = villageFullName;
-      currentPage = 1;
-      switchPage("management");
-      renderTable();
-    }
-
-    function renderHistoryTable() {
-      const tbody = document.getElementById("historyTableBody");
-      if (!allLogs || allLogs.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="10" class="p-6 text-center text-slate-400">ยังไม่มีประวัติการแก้ไขหรือยกเลิก</td></tr>';
-        return;
-      }
-      tbody.innerHTML = allLogs.map(log => `
-        <tr class="hover:bg-slate-900/60">
-          <td class="p-3 whitespace-nowrap text-slate-300">${log.timestamp}</td>
-          <td class="p-3 whitespace-nowrap font-semibold ${log.actionType.includes('ยกเลิก') ? 'text-rose-400' : (log.actionType.includes('ลบ') ? 'text-red-400' : 'text-amber-300')}">${log.actionType}</td>
-          <td class="p-3 whitespace-nowrap">${log.village}</td>
-          <td class="p-3 whitespace-nowrap font-mono text-emerald-300">${log.binId}</td>
-          <td class="p-3 whitespace-nowrap">${log.houseNo}</td>
-          <td class="p-3 font-semibold text-white">${log.fullName}</td>
-          <td class="p-3 text-slate-300">${log.detail}</td>
-          <td class="p-3 whitespace-nowrap text-cyan-300">${log.admin}</td>
-          <td class="p-3 whitespace-nowrap text-slate-400">${log.cancelDate}</td>
-          <td class="p-3 text-center">
-            <button type="button" onclick='deleteHistoryLog(${JSON.stringify(log).replace(/'/g, "&#39;")})' class="px-2.5 py-1 rounded-lg bg-red-950/60 hover:bg-red-900 text-red-300 border border-red-800/60 text-xs cursor-pointer" title="ลบประวัติ">
-              <i class="fa-solid fa-trash"></i>
-            </button>
-          </td>
-        </tr>
-      `).join("");
+      if (page === "analytics") renderAnalyticsCards();
+      if (page === "history") renderHistoryTable();
     }
 
     function toggleCustomTypeInput(mode) {
-      const sel = document.getElementById(mode === "add" ? "customerTypeSelect" : "editCustomerTypeSelect");
-      const detail = document.getElementById(mode === "add" ? "customerTypeDetail" : "editCustomerTypeDetail");
-      if (sel.value !== "ครัวเรือน") {
+      const selectId = mode === "edit" ? "editCustomerTypeSelect" : "customerTypeSelect";
+      const detailId = mode === "edit" ? "editCustomerTypeDetail" : "customerTypeDetail";
+      const select = document.getElementById(selectId);
+      const detail = document.getElementById(detailId);
+      if (!select || !detail) return;
+      if (select.value !== "ครัวเรือน") {
         detail.classList.remove("hidden");
       } else {
         detail.classList.add("hidden");
@@ -1308,346 +715,424 @@
     }
 
     function calcFormTotal(mode) {
-      const c = Number(document.getElementById(mode === "add" ? "collectionFee" : "editCollectionFee").value || 0);
-      const d = Number(document.getElementById(mode === "add" ? "disposalFee" : "editDisposalFee").value || 0);
-      const s = Number(document.getElementById(mode === "add" ? "sortDiscount" : "editSortDiscount").value || 0);
-      document.getElementById(mode === "add" ? "amount" : "editAmount").value = Math.max(0, c + d - s);
+      const prefix = mode === "edit" ? "edit" : "";
+      const col = Number(document.getElementById(prefix ? "editCollectionFee" : "collectionFee").value) || 0;
+      const disp = Number(document.getElementById(prefix ? "editDisposalFee" : "disposalFee").value) || 0;
+      const disc = Number(document.getElementById(prefix ? "editSortDiscount" : "sortDiscount").value) || 0;
+      const total = Math.max(0, col + disp - disc);
+      document.getElementById(prefix ? "editAmount" : "amount").value = total;
     }
 
-    document.getElementById("addForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById("btnSubmit");
-      btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> กำลังบันทึก...';
-
-      const baseType = document.getElementById("customerTypeSelect").value;
-      const customDetail = document.getElementById("customerTypeDetail").value.trim();
-      const finalType = (baseType !== "ครัวเรือน" && customDetail) ? `${baseType} (${customDetail})` : baseType;
-
-      const payload = {
-        action: "add",
-        regDate: document.getElementById("regDate").value.trim(),
-        binId: document.getElementById("binId").value.trim() || "-",
-        fullName: document.getElementById("fullName").value.trim(),
-        phone: document.getElementById("phone").value.trim() || "-",
-        houseNo: document.getElementById("houseNo").value.trim(),
-        village: document.getElementById("village").value,
-        customerType: finalType,
-        collectFee: Number(document.getElementById("collectionFee").value || 0),
-        disposalFee: Number(document.getElementById("disposalFee").value || 0),
-        discount: Number(document.getElementById("sortDiscount").value || 0),
-        amount: Number(document.getElementById("amount").value || 0),
-        status: "ปกติ",
-        adminRole: document.getElementById("currentRoleDisplay").textContent
-      };
+    async function loadData(showLoader = false) {
+      const loader = document.getElementById("loadingBar");
+      const statusText = document.getElementById("connectionStatusText");
+      if (showLoader && loader) loader.classList.remove("hidden");
 
       try {
-        const res = await fetch(API_URL, {
-          method: "POST",
-          body: JSON.stringify(payload)
-        });
-        const json = await res.json();
-        if (json.status === "success") {
-          alert(json.message || "บันทึกข้อมูลเรียบร้อยแล้ว");
-          document.getElementById("addForm").reset();
-          document.getElementById("customerTypeDetail").classList.add("hidden");
-          await loadData(true);
-        } else {
-          alert("เกิดข้อผิดพลาด: " + (json.message || "ไม่สามารถบันทึกได้"));
+        const res = await fetch(`${GAS_WEB_APP_URL}?action=list&_t=${Date.now()}`);
+        const data = await res.json();
+        appData.records = Array.isArray(data.records) ? data.records.map((r, idx) => ({
+          ...r,
+          rowIndex: r.rowIndex || idx + 2,
+          binId: formatBinText(r.binId),
+          houseNo: formatExactText(r.houseNo),
+          regDate: formatExactText(r.regDate)
+        })) : [];
+        appData.logs = Array.isArray(data.logs) ? data.logs : [];
+        if (statusText) {
+          statusText.textContent = "ONLINE";
+          statusText.classList.remove("text-amber-400");
+          statusText.classList.add("text-emerald-400");
         }
       } catch (err) {
-        alert("เชื่อมต่อระบบไม่สำเร็จ: " + err.message);
+        console.warn("ดึงข้อมูลจากชีตไม่สำเร็จ:", err);
+        if (statusText) {
+          statusText.textContent = "OFFLINE / CHECK URL";
+          statusText.classList.remove("text-emerald-400");
+          statusText.classList.add("text-amber-400");
+        }
       } finally {
-        btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-save"></i> บันทึกข้อมูล';
+        if (loader) loader.classList.add("hidden");
+        updateDashboard();
+        renderRecordsTable();
+        renderAnalyticsCards();
+        renderHistoryTable();
       }
-    });
+    }
 
-    function openEditModal(r) {
-      document.getElementById("editRowNumber").value = r.rowNumber;
-      document.getElementById("editSheetName").value = r.sheetName;
-      document.getElementById("editRegDate").value = r.regDate;
-      document.getElementById("editBinId").value = r.binId;
-      document.getElementById("editFullName").value = r.fullName;
-      document.getElementById("editPhone").value = r.phone === "-" ? "" : r.phone;
-      document.getElementById("editHouseNo").value = r.houseNo;
-      document.getElementById("editVillage").value = r.villageFull;
+    function updateDashboard() {
+      const active = appData.records.filter(r => (r.status || "ปกติ") !== "ยกเลิก");
+      const households = active.filter(r => String(r.customerType || "").includes("ครัวเรือน")).length;
+      const establishments = active.length - households;
+      const totalBins = active.length;
+      const totalAmount = active.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const sumCol = active.reduce((s, r) => s + (Number(r.collectionFee) || 0), 0);
+      const sumDisp = active.reduce((s, r) => s + (Number(r.disposalFee) || 0), 0);
+      const sumDisc = active.reduce((s, r) => s + (Number(r.sortDiscount) || 0), 0);
+      const editCount = appData.logs.filter(l => String(l.action || "").includes("แก้ไข")).length;
+      const cancelCount = appData.records.filter(r => (r.status || "") === "ยกเลิก").length;
 
-      const sel = document.getElementById("editCustomerTypeSelect");
-      const detail = document.getElementById("editCustomerTypeDetail");
-      const rawT = String(r.customerType || "ครัวเรือน").trim();
-      const matchedOpt = Array.from(sel.options).find(o => rawT.startsWith(o.value));
-      if (matchedOpt) {
-        sel.value = matchedOpt.value;
-        const extra = rawT.replace(matchedOpt.value, "").replace(/^\(|\)$/g, "").trim();
-        if (extra) {
-          detail.value = extra;
-          detail.classList.remove("hidden");
-        } else {
-          detail.value = "";
-          detail.classList.add("hidden");
+      document.getElementById("statTotalHouseholds").textContent = `${households.toLocaleString("th-TH")} ราย`;
+      document.getElementById("statTotalEstablishments").textContent = `${establishments.toLocaleString("th-TH")} แห่ง`;
+      document.getElementById("statTotalBinsAllTypes").textContent = `${totalBins.toLocaleString("th-TH")} ใบ`;
+      document.getElementById("statTotalAmount").textContent = `฿${totalAmount.toLocaleString("th-TH")}`;
+      document.getElementById("statTotalActive").textContent = active.length.toLocaleString("th-TH");
+      document.getElementById("sumCollectionFee").textContent = `฿${sumCol.toLocaleString("th-TH")}`;
+      document.getElementById("sumDisposalFee").textContent = `฿${sumDisp.toLocaleString("th-TH")}`;
+      document.getElementById("sumSortDiscount").textContent = `฿${sumDisc.toLocaleString("th-TH")}`;
+      document.getElementById("sumEditOnly").textContent = `${editCount.toLocaleString("th-TH")} ครั้ง`;
+      document.getElementById("sumCancelOnly").textContent = `${cancelCount.toLocaleString("th-TH")} รายการ`;
+
+      const tbody = document.getElementById("dashboardVillageSummaryBody");
+      tbody.innerHTML = VILLAGES.map((v, idx) => {
+        const vNo = String(idx + 1);
+        const rows = active.filter(r => String(r.village || "").includes(v) || String(r.village || "").trim() === vNo);
+        const hh = rows.filter(r => String(r.customerType || "").includes("ครัวเรือน")).length;
+        const est = rows.length - hh;
+        const sum = rows.reduce((acc, r) => acc + (Number(r.amount) || 0), 0);
+        return `
+          <tr class="hover:bg-slate-900/60">
+            <td class="p-3.5 font-medium text-white">${escapeHtml(v)}</td>
+            <td class="p-3.5 text-center text-emerald-300 font-semibold">${rows.length.toLocaleString("th-TH")}</td>
+            <td class="p-3.5 text-center">${hh.toLocaleString("th-TH")}</td>
+            <td class="p-3.5 text-center">${est.toLocaleString("th-TH")}</td>
+            <td class="p-3.5 text-right font-bold text-cyan-300">฿${sum.toLocaleString("th-TH")}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderRecordsTable() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const vFilter = document.getElementById("filterVillage").value || "";
+      const sFilter = document.getElementById("filterStatus").value || "";
+
+      const filtered = appData.records.filter(r => {
+        const status = r.status || "ปกติ";
+        if (sFilter && status !== sFilter) return false;
+        if (vFilter) {
+          const vText = String(r.village || "");
+          if (!vText.includes(`หมู่ ${vFilter}`) && vText.trim() !== vFilter) return false;
         }
-      } else {
-        sel.value = "อื่นๆ";
-        detail.value = rawT;
-        detail.classList.remove("hidden");
-      }
-
-      document.getElementById("editCollectionFee").value = r.collectFee || 0;
-      document.getElementById("editDisposalFee").value = r.disposalFee || 0;
-      document.getElementById("editSortDiscount").value = r.discount || 0;
-      document.getElementById("editAmount").value = r.amount || 0;
-      document.getElementById("editStatus").value = r.status || "ปกติ";
-      document.getElementById("editReason").value = "";
-
-      document.getElementById("editModal").classList.remove("hidden");
-      document.getElementById("editModal").classList.add("flex");
-    }
-
-    function closeEditModal() {
-      document.getElementById("editModal").classList.add("hidden");
-      document.getElementById("editModal").classList.remove("flex");
-    }
-
-    document.getElementById("editForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById("btnSaveEdit");
-      btn.disabled = true;
-      btn.textContent = "กำลังบันทึก...";
-
-      const baseType = document.getElementById("editCustomerTypeSelect").value;
-      const customDetail = document.getElementById("editCustomerTypeDetail").value.trim();
-      const finalType = (baseType !== "ครัวเรือน" && customDetail) ? `${baseType} (${customDetail})` : baseType;
-
-      const payload = {
-        action: "edit",
-        rowNumber: Number(document.getElementById("editRowNumber").value),
-        sheetName: document.getElementById("editSheetName").value,
-        regDate: document.getElementById("editRegDate").value.trim(),
-        binId: document.getElementById("editBinId").value.trim() || "-",
-        fullName: document.getElementById("editFullName").value.trim(),
-        phone: document.getElementById("editPhone").value.trim() || "-",
-        houseNo: document.getElementById("editHouseNo").value.trim(),
-        village: document.getElementById("editVillage").value,
-        customerType: finalType,
-        collectFee: Number(document.getElementById("editCollectionFee").value || 0),
-        disposalFee: Number(document.getElementById("editDisposalFee").value || 0),
-        discount: Number(document.getElementById("editSortDiscount").value || 0),
-        amount: Number(document.getElementById("editAmount").value || 0),
-        status: document.getElementById("editStatus").value,
-        reason: document.getElementById("editReason").value.trim(),
-        adminRole: document.getElementById("currentRoleDisplay").textContent
-      };
-
-      try {
-        const res = await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
-        const json = await res.json();
-        if (json.status === "success") {
-          closeEditModal();
-          await loadData(true);
-        } else {
-          alert("แก้ไขไม่สำเร็จ: " + (json.message || ""));
+        if (q) {
+          const hay = `${r.regDate} ${r.binId} ${r.fullName} ${r.phone} ${r.houseNo} ${r.village} ${r.customerType} ${r.customerTypeDetail || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
         }
-      } catch (err) {
-        alert("เกิดข้อผิดพลาด: " + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "บันทึกการแก้ไข";
-      }
-    });
+        return true;
+      });
 
-    function openCancelModal(r) {
-      document.getElementById("cancelRowNumber").value = r.rowNumber;
-      document.getElementById("cancelSheetName").value = r.sheetName;
-      document.getElementById("cancelVillage").value = r.villageFull;
-      document.getElementById("cancelBinId").value = r.binId;
-      document.getElementById("cancelHouseNo").value = r.houseNo;
-      document.getElementById("cancelFullName").value = r.fullName;
-      document.getElementById("cancelTargetDisplay").textContent = `${r.fullName} (บ้านเลขที่ ${r.houseNo} ${r.villageFull})`;
-      document.getElementById("cancelDateInput").value = "";
-      document.getElementById("cancelReasonInput").value = "";
-
-      document.getElementById("cancelModal").classList.remove("hidden");
-      document.getElementById("cancelModal").classList.add("flex");
-    }
-
-    function closeCancelModal() {
-      document.getElementById("cancelModal").classList.add("hidden");
-      document.getElementById("cancelModal").classList.remove("flex");
-    }
-
-    document.getElementById("cancelForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById("btnConfirmCancel");
-      btn.disabled = true;
-      btn.textContent = "กำลังดำเนินการ...";
-
-      const payload = {
-        action: "cancel",
-        rowNumber: Number(document.getElementById("cancelRowNumber").value),
-        sheetName: document.getElementById("cancelSheetName").value,
-        village: document.getElementById("cancelVillage").value,
-        binId: document.getElementById("cancelBinId").value,
-        houseNo: document.getElementById("cancelHouseNo").value,
-        fullName: document.getElementById("cancelFullName").value,
-        cancelDate: document.getElementById("cancelDateInput").value.trim(),
-        reason: document.getElementById("cancelReasonInput").value.trim(),
-        adminRole: document.getElementById("currentRoleDisplay").textContent
-      };
-
-      try {
-        const res = await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
-        const json = await res.json();
-        if (json.status === "success") {
-          closeCancelModal();
-          await loadData(true);
-        } else {
-          alert("ยกเลิกไม่สำเร็จ: " + (json.message || ""));
-        }
-      } catch (err) {
-        alert("เกิดข้อผิดพลาด: " + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "ยืนยันยกเลิก";
-      }
-    });
-
-    async function deleteRecord(r) {
-      if (!confirm(`ต้องการลบรายการของ "${r.fullName}" (บ้านเลขที่ ${r.houseNo} ${r.villageFull}) ออกจากชีสถาวรใช่หรือไม่?`)) return;
-      try {
-        const res = await fetch(API_URL, {
-          method: "POST",
-          body: JSON.stringify({
-            action: "delete",
-            rowNumber: Number(r.rowNumber),
-            sheetName: r.sheetName,
-            village: r.villageFull,
-            binId: r.binId,
-            houseNo: r.houseNo,
-            fullName: r.fullName,
-            reason: "ลบรายการจากหน้าเว็บ",
-            adminRole: document.getElementById("currentRoleDisplay").textContent
-          })
-        });
-        const json = await res.json();
-        if (json.status === "success") {
-          await loadData(true);
-        } else {
-          alert("ลบไม่สำเร็จ: " + (json.message || ""));
-        }
-      } catch (err) {
-        alert("เกิดข้อผิดพลาด: " + err.message);
-      }
-    }
-
-    async function deleteHistoryLog(log) {
-      if (!confirm(`ต้องการลบประวัติของ "${log.fullName}" ออกจากตารางประวัติหรือไม่?`)) return;
-      try {
-        const res = await fetch(API_URL, {
-          method: "POST",
-          body: JSON.stringify({
-            action: "deleteLog",
-            rowNumber: log.rowNumber,
-            timestamp: log.timestamp,
-            fullName: log.fullName
-          })
-        });
-        const json = await res.json();
-        if (json.status === "success") {
-          await loadData(true);
-        }
-      } catch (err) {
-        alert("ลบประวัติไม่สำเร็จ: " + err.message);
-      }
-    }
-
-    function openSourceModal(filterKey) {
-      const activeRecords = allRecords.filter(r => r.status !== "ยกเลิก");
-      let list = [];
-      let title = "รายละเอียดข้อมูลที่มา";
-
-      if (filterKey === "ALL_ACTIVE" || filterKey === "ALL_BINS_ACTIVE") {
-        list = activeRecords;
-        title = "รายการที่ใช้งานปกติทั้งหมด (ยกเว้นยกเลิก)";
-      } else if (filterKey === "ESTABLISHMENTS_ONLY") {
-        list = activeRecords.filter(r => String(r.customerType || "").trim() !== "ครัวเรือน");
-        title = "รายการสถานประกอบการทั้งหมด (ยกเว้นครัวเรือนและรายการยกเลิก)";
-      } else if (filterKey === "HAS_DISCOUNT") {
-        list = activeRecords.filter(r => Number(r.discount || 0) > 0);
-        title = "รายชื่อผู้ได้รับส่วนลดการคัดแยกขยะ";
-      } else if (filterKey === "NO_BIN") {
-        list = activeRecords.filter(r => isNoBin(r.binId));
-        title = "รายการที่ไม่มีเลขถังขยะ (-)";
-      } else if (filterKey === "BIN_SHARED") {
-        const counts = {};
-        activeRecords.forEach(r => {
-          if (!isNoBin(r.binId)) counts[String(r.binId).trim()] = (counts[String(r.binId).trim()] || 0) + 1;
-        });
-        list = activeRecords.filter(r => !isNoBin(r.binId) && counts[String(r.binId).trim()] > 1);
-        title = "รายการที่ใช้ถังร่วมกัน";
-      } else if (filterKey === "BIN_OLD") {
-        list = activeRecords.filter(r => {
-          if (isNoBin(r.binId)) return false;
-          const m = String(r.binId).match(/25\d{2}/g);
-          return !m || Number(m[m.length - 1]) < 2568;
-        });
-        title = "รายการถังเก่า / ไม่ระบุปี พ.ศ.";
-      } else if (filterKey.startsWith("BIN_YEAR:")) {
-        const yr = filterKey.split(":")[1];
-        list = activeRecords.filter(r => !isNoBin(r.binId) && String(r.binId).includes(yr));
-        title = `รายการถังปี พ.ศ. ${yr}`;
-      } else if (filterKey.startsWith("TYPE:")) {
-        const tName = filterKey.split(":")[1];
-        list = activeRecords.filter(r => {
-          const t = String(r.customerType || "").trim();
-          if (tName === "อื่นๆ") {
-            const known = ["ครัวเรือน", "บริษัท/สำนักงาน/โรงงาน", "ร้านค้า/ร้านอาหาร", "อนามัย", "โรงเรียน", "วัด", "บ้านพัก/ห้องเช่า"];
-            return !known.some(k => t.includes(k));
-          }
-          return t.includes(tName);
-        });
-        title = `รายการประเภท: ${tName}`;
-      } else if (filterKey.startsWith("PRICE:")) {
-        const pVal = Number(filterKey.split(":")[1]);
-        list = activeRecords.filter(r => Number(r.amount || 0) === pVal);
-        title = `รายการอัตราค่าบริการ ฿${pVal.toLocaleString()}`;
-      } else if (filterKey === "CANCEL_ONLY") {
-        list = allRecords.filter(r => r.status === "ยกเลิก");
-        title = "รายการที่ถูกยกเลิกทั้งหมด";
-      } else if (filterKey === "EDIT_ONLY") {
-        switchPage("history");
+      const tbody = document.getElementById("recordsTableBody");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="9" class="p-6 text-center text-slate-400">ไม่พบข้อมูลที่ตรงกับเงื่อนไข</td></tr>`;
         return;
       }
 
-      document.getElementById("sourceModalTitle").textContent = title;
-      document.getElementById("sourceModalSubtitle").textContent = `พบทั้งหมด ${list.length.toLocaleString()} รายการ`;
-      document.getElementById("sourceModalBody").innerHTML = list.length === 0
-        ? '<tr><td colspan="13" class="p-6 text-center text-slate-400">ไม่มีข้อมูลในหมวดนี้</td></tr>'
-        : list.map((r, idx) => `
-          <tr class="hover:bg-slate-900/60">
-            <td class="p-2.5 text-slate-400">${idx + 1}</td>
-            <td class="p-2.5 whitespace-nowrap">${r.regDate}</td>
-            <td class="p-2.5 font-mono text-emerald-300 whitespace-nowrap">${r.binId}</td>
-            <td class="p-2.5 font-semibold text-white">${r.fullName}</td>
-            <td class="p-2.5 whitespace-nowrap">${r.houseNo}</td>
-            <td class="p-2.5 whitespace-nowrap">${r.phone}</td>
-            <td class="p-2.5 whitespace-nowrap">${r.villageFull}</td>
-            <td class="p-2.5">${r.customerType}</td>
-            <td class="p-2.5 text-right">${Number(r.collectFee || 0).toLocaleString()}</td>
-            <td class="p-2.5 text-right">${Number(r.disposalFee || 0).toLocaleString()}</td>
-            <td class="p-2.5 text-right text-lime-300">${Number(r.discount || 0).toLocaleString()}</td>
-            <td class="p-2.5 text-right font-bold text-emerald-400">฿${Number(r.amount || 0).toLocaleString()}</td>
-            <td class="p-2.5 text-center">${r.status}</td>
-          </tr>
-        `).join("");
+      tbody.innerHTML = filtered.map((r, idx) => {
+        const recordKey = encodeURIComponent(String(r.id || r.rowIndex || idx));
+        const status = r.status || "ปกติ";
+        const badge = status === "ยกเลิก"
+          ? `<span class="px-2.5 py-1 rounded-full text-xs bg-rose-950 text-rose-300 border border-rose-700/60">ยกเลิก</span>`
+          : `<span class="px-2.5 py-1 rounded-full text-xs bg-emerald-950 text-emerald-300 border border-emerald-700/60">ปกติ</span>`;
+        const typeText = r.customerTypeDetail ? `${r.customerType} (${r.customerTypeDetail})` : (r.customerType || "-");
 
-      document.getElementById("sourceModal").classList.remove("hidden");
-      document.getElementById("sourceModal").classList.add("flex");
+        return `
+          <tr class="hover:bg-slate-900/60">
+            <td class="p-3.5 whitespace-nowrap">${escapeHtml(r.regDate)}</td>
+            <td class="p-3.5 whitespace-nowrap font-mono text-cyan-300">${escapeHtml(formatBinText(r.binId))}</td>
+            <td class="p-3.5 font-medium text-white">${escapeHtml(r.fullName)}</td>
+            <td class="p-3.5 whitespace-nowrap">${escapeHtml(formatExactText(r.houseNo))}</td>
+            <td class="p-3.5 whitespace-nowrap">${escapeHtml(r.village)}</td>
+            <td class="p-3.5">${escapeHtml(typeText)}</td>
+            <td class="p-3.5 text-right font-bold text-emerald-300 whitespace-nowrap">฿${(Number(r.amount) || 0).toLocaleString("th-TH")}</td>
+            <td class="p-3.5 text-center whitespace-nowrap">${badge}</td>
+            <td class="p-3.5 text-center whitespace-nowrap">
+              <div class="inline-flex items-center gap-1.5">
+                <button type="button" onclick="openEditModal('${recordKey}')" class="px-2.5 py-1 rounded-lg text-xs bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 cursor-pointer">
+                  แก้ไข
+                </button>
+                <button type="button" onclick="cancelRecord('${recordKey}')" class="px-2.5 py-1 rounded-lg text-xs bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 border border-orange-500/40 cursor-pointer">
+                  ยกเลิก
+                </button>
+                <button type="button" onclick="deleteRecord('${recordKey}')" class="px-2.5 py-1 rounded-lg text-xs bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 cursor-pointer">
+                  ลบรายการ
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
     }
 
-    function closeSourceModal() {
-      document.getElementById("sourceModal").classList.add("hidden");
-      document.getElementById("sourceModal").classList.remove("flex");
+    function findRecordByKey(encodedKey) {
+      const key = decodeURIComponent(encodedKey);
+      return appData.records.find((r, idx) => String(r.id || r.rowIndex || idx) === key);
+    }
+
+    function openEditModal(encodedKey) {
+      const target = findRecordByKey(encodedKey);
+      if (!target) return;
+
+      document.getElementById("editRecordKey").value = encodedKey;
+      document.getElementById("editRegDate").value = formatExactText(target.regDate);
+      document.getElementById("editBinId").value = target.binId === "-" ? "" : formatExactText(target.binId);
+      document.getElementById("editFullName").value = formatExactText(target.fullName);
+      document.getElementById("editPhone").value = formatExactText(target.phone);
+      document.getElementById("editHouseNo").value = formatExactText(target.houseNo);
+
+      const villageSelect = document.getElementById("editVillage");
+      const matchedVillage = VILLAGES.find(v => v === target.village || v.includes(target.village));
+      villageSelect.value = matchedVillage || VILLAGES[0];
+
+      const typeSelect = document.getElementById("editCustomerTypeSelect");
+      const typeDetail = document.getElementById("editCustomerTypeDetail");
+      typeSelect.value = target.customerType || "ครัวเรือน";
+      toggleCustomTypeInput("edit");
+      typeDetail.value = formatExactText(target.customerTypeDetail);
+
+      document.getElementById("editStatus").value = target.status || "ปกติ";
+      document.getElementById("editCollectionFee").value = Number(target.collectionFee) || 0;
+      document.getElementById("editDisposalFee").value = Number(target.disposalFee) || 0;
+      document.getElementById("editSortDiscount").value = Number(target.sortDiscount) || 0;
+      document.getElementById("editAmount").value = Number(target.amount) || 0;
+      document.getElementById("editDetailNote").value = "";
+
+      const modal = document.getElementById("editModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeEditModal() {
+      const modal = document.getElementById("editModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    async function submitEditRecord(e) {
+      e.preventDefault();
+      const encodedKey = document.getElementById("editRecordKey").value;
+      const target = findRecordByKey(encodedKey);
+      if (!target) return;
+
+      const payload = {
+        action: "update",
+        id: target.id || "",
+        rowIndex: target.rowIndex || "",
+        regDate: formatExactText(document.getElementById("editRegDate").value),
+        binId: formatBinText(document.getElementById("editBinId").value),
+        fullName: formatExactText(document.getElementById("editFullName").value),
+        phone: formatExactText(document.getElementById("editPhone").value),
+        houseNo: formatExactText(document.getElementById("editHouseNo").value),
+        village: formatExactText(document.getElementById("editVillage").value),
+        customerType: formatExactText(document.getElementById("editCustomerTypeSelect").value),
+        customerTypeDetail: formatExactText(document.getElementById("editCustomerTypeDetail").value),
+        status: formatExactText(document.getElementById("editStatus").value) || "ปกติ",
+        collectionFee: Number(document.getElementById("editCollectionFee").value) || 0,
+        disposalFee: Number(document.getElementById("editDisposalFee").value) || 0,
+        sortDiscount: Number(document.getElementById("editSortDiscount").value) || 0,
+        amount: Number(document.getElementById("editAmount").value) || 0,
+        detail: formatExactText(document.getElementById("editDetailNote").value) || "แก้ไขข้อมูลผู้ลงทะเบียน",
+        user: sessionStorage.getItem("silaloy_role") || "ระบบฉัน"
+      };
+
+      closeEditModal();
+      await postToGas(payload, "บันทึกการแก้ไขเรียบร้อยแล้ว");
+    }
+
+    async function cancelRecord(encodedKey) {
+      const target = findRecordByKey(encodedKey);
+      if (!target) return;
+
+      const reason = prompt(`ระบุเหตุผลในการยกเลิกรายการของ "${target.fullName || "-"}":`, "ขอยกเลิกการลงทะเบียน");
+      if (reason === null) return;
+
+      const payload = {
+        action: "cancel",
+        id: target.id || "",
+        rowIndex: target.rowIndex || "",
+        village: formatExactText(target.village),
+        binId: formatBinText(target.binId),
+        houseNo: formatExactText(target.houseNo),
+        fullName: formatExactText(target.fullName),
+        reason: formatExactText(reason) || "ขอยกเลิกการลงทะเบียน",
+        status: "ยกเลิก",
+        user: sessionStorage.getItem("silaloy_role") || "ระบบฉัน"
+      };
+
+      await postToGas(payload, "บันทึกการยกเลิกรายการเรียบร้อยแล้ว");
+    }
+
+    async function deleteRecord(encodedKey) {
+      const target = findRecordByKey(encodedKey);
+      if (!target) return;
+
+      if (!confirm(`ยืนยันการลบรายการของ "${target.fullName || "-"}" บ้านเลขที่ "${formatExactText(target.houseNo) || "-"}"?`)) {
+        return;
+      }
+
+      const payload = {
+        action: "delete",
+        id: target.id || "",
+        rowIndex: target.rowIndex || "",
+        village: formatExactText(target.village),
+        binId: formatBinText(target.binId),
+        houseNo: formatExactText(target.houseNo),
+        fullName: formatExactText(target.fullName),
+        user: sessionStorage.getItem("silaloy_role") || "ระบบฉัน"
+      };
+
+      await postToGas(payload, "ลบรายการเรียบร้อยแล้ว");
+    }
+
+    async function deleteHistoryLog(index) {
+      const log = appData.logs[index];
+      if (!log) return;
+      if (!confirm("ยืนยันการลบประวัติรายการนี้?")) return;
+
+      const payload = {
+        action: "deleteLog",
+        logIndex: index,
+        timestamp: log.timestamp || "",
+        fullName: log.fullName || "",
+        user: sessionStorage.getItem("silaloy_role") || "ระบบฉัน"
+      };
+
+      await postToGas(payload, "ลบประวัติรายการเรียบร้อยแล้ว");
+    }
+
+    async function postToGas(payload, successMessage) {
+      try {
+        await fetch(GAS_WEB_APP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        alert(successMessage);
+        setTimeout(() => loadData(true), 800);
+      } catch (err) {
+        console.error(err);
+        alert("เกิดข้อผิดพลาดในการส่งข้อมูลไปยัง Google Sheets");
+      }
+    }
+
+    function renderAnalyticsCards() {
+      const container = document.getElementById("analyticsVillageCards");
+      if (!container) return;
+      const active = appData.records.filter(r => (r.status || "ปกติ") !== "ยกเลิก");
+      container.innerHTML = VILLAGES.map((v, idx) => {
+        const vNo = String(idx + 1);
+        const rows = active.filter(r => String(r.village || "").includes(v) || String(r.village || "").trim() === vNo);
+        const sum = rows.reduce((acc, r) => acc + (Number(r.amount) || 0), 0);
+        return `
+          <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 space-y-2">
+            <div class="font-bold text-white">${escapeHtml(v)}</div>
+            <div class="flex justify-between text-xs text-slate-400">
+              <span>จำนวนรายการปกติ</span>
+              <span class="text-emerald-300 font-bold">${rows.length.toLocaleString("th-TH")} รายการ</span>
+            </div>
+            <div class="flex justify-between text-xs text-slate-400">
+              <span>ยอดรวมค่าบริการ</span>
+              <span class="text-cyan-300 font-bold">฿${sum.toLocaleString("th-TH")}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function clearHistorySearch() {
+      const input = document.getElementById("historySearchInput");
+      if (input) input.value = "";
+      renderHistoryTable();
+    }
+
+    function renderHistoryTable() {
+      const searchInput = document.getElementById("historySearchInput");
+      const clearBtn = document.getElementById("clearHistorySearchBtn");
+      const actionFilter = document.getElementById("historyActionFilter");
+      const badge = document.getElementById("historyCountBadge");
+      const tbody = document.getElementById("historyTableBody");
+
+      const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+      const act = actionFilter ? actionFilter.value : "";
+      if (clearBtn) clearBtn.classList.toggle("hidden", !q);
+
+      const filtered = appData.logs
+        .map((l, originalIndex) => ({ ...l, originalIndex }))
+        .filter(l => {
+          if (act && String(l.action || "") !== act) return false;
+          if (q) {
+            const hay = `${l.timestamp || ""} ${l.action || ""} ${l.village || ""} ${l.binId || ""} ${l.houseNo || ""} ${l.fullName || ""} ${l.detail || ""} ${l.user || ""} ${l.cancelDate || ""}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+      if (badge) badge.textContent = `พบ ${filtered.length.toLocaleString("th-TH")} รายการ`;
+      if (!tbody) return;
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="10" class="p-6 text-center text-slate-400">ไม่พบประวัติการทำรายการ</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(l => `
+        <tr class="hover:bg-slate-900/60">
+          <td class="p-3.5 whitespace-nowrap text-xs text-slate-300">${escapeHtml(l.timestamp || "-")}</td>
+          <td class="p-3.5 whitespace-nowrap text-amber-300 font-semibold">${escapeHtml(l.action || "-")}</td>
+          <td class="p-3.5 whitespace-nowrap">${escapeHtml(l.village || "-")}</td>
+          <td class="p-3.5 whitespace-nowrap font-mono">${escapeHtml(formatBinText(l.binId))}</td>
+          <td class="p-3.5 whitespace-nowrap">${escapeHtml(formatExactText(l.houseNo))}</td>
+          <td class="p-3.5 font-medium text-white">${escapeHtml(l.fullName || "-")}</td>
+          <td class="p-3.5 text-xs text-slate-300">${escapeHtml(l.detail || "-")}</td>
+          <td class="p-3.5 whitespace-nowrap text-emerald-300">${escapeHtml(l.user || "-")}</td>
+          <td class="p-3.5 whitespace-nowrap text-xs text-rose-300">${escapeHtml(l.cancelDate || "-")}</td>
+          <td class="p-3.5 text-center whitespace-nowrap">
+            <button type="button" onclick="deleteHistoryLog(${l.originalIndex})" class="px-2.5 py-1 rounded-lg text-xs bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 cursor-pointer">
+              ลบ
+            </button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    async function handleAddRecord(e) {
+      e.preventDefault();
+      const btn = document.getElementById("btnSubmit");
+      if (btn) btn.disabled = true;
+
+      const payload = {
+        action: "create",
+        regDate: formatExactText(document.getElementById("regDate").value),
+        binId: formatBinText(document.getElementById("binId").value),
+        fullName: formatExactText(document.getElementById("fullName").value),
+        phone: formatExactText(document.getElementById("phone").value),
+        houseNo: formatExactText(document.getElementById("houseNo").value),
+        village: formatExactText(document.getElementById("village").value),
+        customerType: formatExactText(document.getElementById("customerTypeSelect").value),
+        customerTypeDetail: formatExactText(document.getElementById("customerTypeDetail").value),
+        collectionFee: Number(document.getElementById("collectionFee").value) || 0,
+        disposalFee: Number(document.getElementById("disposalFee").value) || 0,
+        sortDiscount: Number(document.getElementById("sortDiscount").value) || 0,
+        amount: Number(document.getElementById("amount").value) || 0,
+        user: sessionStorage.getItem("silaloy_role") || "ระบบฉัน"
+      };
+
+      try {
+        await fetch(GAS_WEB_APP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        document.getElementById("addForm").reset();
+        toggleCustomTypeInput("add");
+        setTimeout(() => loadData(true), 800);
+      } catch (err) {
+        console.error(err);
+        alert("เกิดข้อผิดพลาดในการบันทึกข้อมูล");
+      } finally {
+        if (btn) btn.disabled = false;
+      }
     }
   </script>
 </body>
