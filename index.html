@@ -63,8 +63,8 @@
         <div>
           <label class="block text-sm font-medium mb-1.5 text-slate-300">เลือกสิทธิ์ผู้ใช้งาน *</label>
           <select id="adminRole" class="w-full border border-slate-700 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-900 text-white">
-            <option value="ระบบฉัน">ระบบฉัน</option>
-            <option value="ระบบเธอ">ระบบเธอ</option>
+            <option value="Admin 1">Admin 1</option>
+            <option value="Admin 2">Admin 2</option>
           </select>
         </div>
 
@@ -79,7 +79,7 @@
         </div>
 
         <div id="loginError" class="text-red-400 text-xs hidden text-center bg-red-950/50 border border-red-800 py-2 px-3 rounded-lg">
-          กรุณากรอกรหัสผ่านก่อนเข้าสู่ระบบ
+          รหัสผ่านไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง
         </div>
 
         <button type="button" onclick="handleLogin()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3.5 px-4 rounded-xl transition shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-2 mt-2 cursor-pointer">
@@ -480,6 +480,23 @@
   <script>
     const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbw01amYiV8v-fau5VFqOYg1s_ew7WPCW4vRM_Yp0tZ0LAQsUsO4_jw0VnSeva9aHD8N/exec";
 
+    const VALID_PASSWORDS = {
+      "032684111": "ระบบฉัน",
+      "032684112": "ระบบเธอ"
+    };
+
+    const VILLAGES = [
+      "หมู่ 1 บ้านห้วยขวาง",
+      "หมู่ 2 บ้านนาปุ่ม",
+      "หมู่ 3 บ้านหนองคาง",
+      "หมู่ 4 บ้านหนองหญ้าปล้อง",
+      "หมู่ 5 บ้านลาดวิถี",
+      "หมู่ 6 บ้านเขาโป่ง",
+      "หมู่ 7 บ้านหนองกลางดง",
+      "หมู่ 8 บ้านเกาะนาน้อย",
+      "หมู่ 9 บ้านเขาน้อยห้วยตามา"
+    ];
+
     let appData = {
       records: [],
       summary: {},
@@ -492,6 +509,27 @@
       analytics: "สรุปรายหมู่บ้าน",
       history: "ประวัติแก้ไข & ยกเลิก"
     };
+
+    function formatExactText(val) {
+      if (val === null || val === undefined) return "";
+      return String(val).trim();
+    }
+
+    function formatBinText(val) {
+      const s = formatExactText(val);
+      if (!s || s === "-" || s.toLowerCase() === "null" || s.toLowerCase() === "undefined") {
+        return "-";
+      }
+      return s;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
     function togglePasswordVisibility() {
       const input = document.getElementById("adminPassword");
@@ -512,19 +550,23 @@
       const roleSelect = document.getElementById("adminRole");
       const passInput = document.getElementById("adminPassword");
       const errBox = document.getElementById("loginError");
-      const role = roleSelect ? roleSelect.value : "Admin 1";
+      const selectedRole = roleSelect ? roleSelect.value : "Admin 1";
       const pass = passInput ? passInput.value.trim() : "";
 
-      if (!pass) {
-        if (errBox) errBox.classList.remove("hidden");
+      if (!VALID_PASSWORDS[pass]) {
+        if (errBox) {
+          errBox.textContent = "รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง";
+          errBox.classList.remove("hidden");
+        }
         return;
       }
 
+      const activeRole = `${selectedRole} (${VALID_PASSWORDS[pass]})`;
       if (errBox) errBox.classList.add("hidden");
       document.getElementById("loginOverlay").classList.add("hidden");
       document.getElementById("mainAppContent").classList.remove("hidden");
-      document.getElementById("currentRoleDisplay").textContent = role;
-      sessionStorage.setItem("silaloy_role", role);
+      document.getElementById("currentRoleDisplay").textContent = activeRole;
+      sessionStorage.setItem("silaloy_role", activeRole);
       loadData(true);
     }
 
@@ -535,41 +577,33 @@
       document.getElementById("loginOverlay").classList.remove("hidden");
     }
 
-    function switchPage(pageName) {
+    function switchPage(page) {
       document.querySelectorAll(".page-content").forEach(el => el.classList.add("hidden"));
-      const target = document.getElementById("page-" + pageName);
-      if (target) target.classList.remove("hidden");
+      const targetPage = document.getElementById(`page-${page}`);
+      if (targetPage) targetPage.classList.remove("hidden");
 
       document.querySelectorAll(".nav-btn").forEach(btn => {
         btn.classList.remove("bg-emerald-600", "text-white", "shadow-lg", "shadow-emerald-600/20");
-        btn.classList.add("text-slate-400", "hover:bg-slate-800", "hover:text-white");
+        btn.classList.add("text-slate-400");
       });
-
-      const activeBtn = document.getElementById("menu-" + pageName);
+      const activeBtn = document.getElementById(`menu-${page}`);
       if (activeBtn) {
-        activeBtn.classList.remove("text-slate-400", "hover:bg-slate-800", "hover:text-white");
+        activeBtn.classList.remove("text-slate-400");
         activeBtn.classList.add("bg-emerald-600", "text-white", "shadow-lg", "shadow-emerald-600/20");
       }
 
       const titleEl = document.getElementById("pageTitle");
-      if (titleEl && PAGE_TITLES[pageName]) {
-        titleEl.textContent = PAGE_TITLES[pageName];
-      }
+      if (titleEl && PAGE_TITLES[page]) titleEl.textContent = PAGE_TITLES[page];
 
-      if (pageName === "history") {
-        renderHistoryTable();
-      } else if (pageName === "management") {
-        renderRecordsTable();
-      } else if (pageName === "analytics") {
-        renderAnalyticsCards();
-      }
+      if (page === "analytics") renderAnalyticsCards();
+      if (page === "history") renderHistoryTable();
     }
 
-    function toggleCustomTypeInput() {
-      const sel = document.getElementById("customerTypeSelect");
+    function toggleCustomTypeInput(mode) {
+      const select = document.getElementById("customerTypeSelect");
       const detail = document.getElementById("customerTypeDetail");
-      if (!sel || !detail) return;
-      if (sel.value !== "ครัวเรือน") {
+      if (!select || !detail) return;
+      if (select.value !== "ครัวเรือน") {
         detail.classList.remove("hidden");
       } else {
         detail.classList.add("hidden");
@@ -578,199 +612,209 @@
     }
 
     function calcFormTotal() {
-      const c = parseFloat(document.getElementById("collectionFee")?.value || 0) || 0;
-      const d = parseFloat(document.getElementById("disposalFee")?.value || 0) || 0;
-      const disc = parseFloat(document.getElementById("sortDiscount")?.value || 0) || 0;
-      const totalEl = document.getElementById("amount");
-      if (totalEl) totalEl.value = Math.max(0, c + d - disc);
+      const col = Number(document.getElementById("collectionFee").value) || 0;
+      const disp = Number(document.getElementById("disposalFee").value) || 0;
+      const disc = Number(document.getElementById("sortDiscount").value) || 0;
+      const total = Math.max(0, col + disp - disc);
+      document.getElementById("amount").value = total;
     }
 
-    function clearHistorySearch() {
-      const input = document.getElementById("historySearchInput");
-      const filter = document.getElementById("historyActionFilter");
-      if (input) input.value = "";
-      if (filter) filter.value = "";
-      renderHistoryTable();
+    async function loadData(showLoader = false) {
+      const loader = document.getElementById("loadingBar");
+      const statusText = document.getElementById("connectionStatusText");
+      if (showLoader && loader) loader.classList.remove("hidden");
+
+      try {
+        const res = await fetch(`${GAS_WEB_APP_URL}?action=list&_t=${Date.now()}`);
+        const data = await res.json();
+        appData.records = Array.isArray(data.records) ? data.records.map(r => ({
+          ...r,
+          binId: formatBinText(r.binId),
+          houseNo: formatExactText(r.houseNo),
+          regDate: formatExactText(r.regDate)
+        })) : [];
+        appData.logs = Array.isArray(data.logs) ? data.logs : [];
+        if (statusText) {
+          statusText.textContent = "ONLINE";
+          statusText.classList.remove("text-amber-400");
+          statusText.classList.add("text-emerald-400");
+        }
+      } catch (err) {
+        console.warn("ดึงข้อมูลจากชีตไม่สำเร็จ:", err);
+        if (statusText) {
+          statusText.textContent = "OFFLINE / CHECK URL";
+          statusText.classList.remove("text-emerald-400");
+          statusText.classList.add("text-amber-400");
+        }
+      } finally {
+        if (loader) loader.classList.add("hidden");
+        updateDashboard();
+        renderRecordsTable();
+        renderAnalyticsCards();
+        renderHistoryTable();
+      }
     }
 
-    function renderHistoryTable() {
-      const tbody = document.getElementById("historyTableBody");
-      const searchInput = document.getElementById("historySearchInput");
-      const actionFilter = document.getElementById("historyActionFilter");
-      const clearBtn = document.getElementById("clearHistorySearchBtn");
-      const badge = document.getElementById("historyCountBadge");
+    function updateDashboard() {
+      const active = appData.records.filter(r => (r.status || "ปกติ") !== "ยกเลิก");
+      const households = active.filter(r => String(r.customerType || "").includes("ครัวเรือน")).length;
+      const establishments = active.length - households;
+      const totalBins = active.length;
+      const totalAmount = active.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const sumCol = active.reduce((s, r) => s + (Number(r.collectionFee) || 0), 0);
+      const sumDisp = active.reduce((s, r) => s + (Number(r.disposalFee) || 0), 0);
+      const sumDisc = active.reduce((s, r) => s + (Number(r.sortDiscount) || 0), 0);
+      const editCount = appData.logs.filter(l => String(l.action || "").includes("แก้ไข")).length;
+      const cancelCount = appData.records.filter(r => (r.status || "") === "ยกเลิก").length;
 
-      if (!tbody) return;
+      document.getElementById("statTotalHouseholds").textContent = `${households.toLocaleString("th-TH")} ราย`;
+      document.getElementById("statTotalEstablishments").textContent = `${establishments.toLocaleString("th-TH")} แห่ง`;
+      document.getElementById("statTotalBinsAllTypes").textContent = `${totalBins.toLocaleString("th-TH")} ใบ`;
+      document.getElementById("statTotalAmount").textContent = `฿${totalAmount.toLocaleString("th-TH")}`;
+      document.getElementById("statTotalActive").textContent = active.length.toLocaleString("th-TH");
+      document.getElementById("sumCollectionFee").textContent = `฿${sumCol.toLocaleString("th-TH")}`;
+      document.getElementById("sumDisposalFee").textContent = `฿${sumDisp.toLocaleString("th-TH")}`;
+      document.getElementById("sumSortDiscount").textContent = `฿${sumDisc.toLocaleString("th-TH")}`;
+      document.getElementById("sumEditOnly").textContent = `${editCount.toLocaleString("th-TH")} ครั้ง`;
+      document.getElementById("sumCancelOnly").textContent = `${cancelCount.toLocaleString("th-TH")} รายการ`;
 
-      const query = searchInput ? searchInput.value.toLowerCase().trim() : "";
-      const selectedAction = actionFilter ? actionFilter.value.trim() : "";
-
-      if (clearBtn) {
-        clearBtn.classList.toggle("hidden", !query);
-      }
-
-      const logs = Array.isArray(appData.logs) ? appData.logs : [];
-      const filtered = logs.filter(item => {
-        const actionMatch = !selectedAction || String(item.actionType || "").trim() === selectedAction;
-        if (!actionMatch) return false;
-        if (!query) return true;
-
-        const hay = [
-          item.timestamp,
-          item.actionType,
-          item.village,
-          item.binId,
-          item.houseNo,
-          item.fullName,
-          item.detail,
-          item.admin,
-          item.cancelDate
-        ].map(v => String(v || "").toLowerCase()).join(" ");
-
-        return hay.includes(query);
-      });
-
-      if (badge) {
-        badge.textContent = "พบ " + filtered.length + " รายการ";
-      }
-
-      if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="10" class="p-6 text-center text-slate-400">ไม่พบข้อมูลประวัติที่ตรงกับเงื่อนไขการค้นหา</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = filtered.map(log => {
-        const isCancel = String(log.actionType || "").includes("ยกเลิก");
-        const actionBadgeClass = isCancel
-          ? "bg-rose-500/20 text-rose-300 border-rose-500/30"
-          : "bg-amber-500/20 text-amber-300 border-amber-500/30";
-
+      const tbody = document.getElementById("dashboardVillageSummaryBody");
+      tbody.innerHTML = VILLAGES.map((v, idx) => {
+        const vNo = String(idx + 1);
+        const rows = active.filter(r => String(r.village || "").includes(v) || String(r.village || "").trim() === vNo);
+        const hh = rows.filter(r => String(r.customerType || "").includes("ครัวเรือน")).length;
+        const est = rows.length - hh;
+        const sum = rows.reduce((acc, r) => acc + (Number(r.amount) || 0), 0);
         return `
-          <tr class="hover:bg-slate-900/70 transition">
-            <td class="p-3.5 whitespace-nowrap text-slate-300">${escapeHtml(log.timestamp || "-")}</td>
-            <td class="p-3.5 whitespace-nowrap">
-              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold border ${actionBadgeClass}">
-                ${escapeHtml(log.actionType || "-")}
-              </span>
-            </td>
-            <td class="p-3.5 whitespace-nowrap text-slate-300">${escapeHtml(log.village || "-")}</td>
-            <td class="p-3.5 whitespace-nowrap text-cyan-300">${escapeHtml(log.binId || "-")}</td>
-            <td class="p-3.5 whitespace-nowrap text-white font-medium">${escapeHtml(log.houseNo || "-")}</td>
-            <td class="p-3.5 text-white">${escapeHtml(log.fullName || "-")}</td>
-            <td class="p-3.5 text-slate-300 max-w-md">${escapeHtml(log.detail || "-")}</td>
-            <td class="p-3.5 whitespace-nowrap">
-              <span class="px-2.5 py-1 rounded-lg text-xs bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                ${escapeHtml(log.admin || "-")}
-              </span>
-            </td>
-            <td class="p-3.5 whitespace-nowrap text-slate-300">${escapeHtml(log.cancelDate || "-")}</td>
-            <td class="p-3.5 text-center whitespace-nowrap">
-              <button type="button" onclick="deleteLogItem(${Number(log.rowNumber) || 0}, '${escapeJs(log.timestamp)}', '${escapeJs(log.fullName)}')" class="text-rose-400 hover:text-rose-300 bg-rose-950/40 hover:bg-rose-900/60 border border-rose-800/50 px-2.5 py-1.5 rounded-lg text-xs transition cursor-pointer" title="ลบประวัติ">
-                <i class="fa-solid fa-trash"></i>
-              </button>
-            </td>
+          <tr class="hover:bg-slate-900/60">
+            <td class="p-3.5 font-medium text-white">${escapeHtml(v)}</td>
+            <td class="p-3.5 text-center text-emerald-300 font-semibold">${rows.length.toLocaleString("th-TH")}</td>
+            <td class="p-3.5 text-center">${hh.toLocaleString("th-TH")}</td>
+            <td class="p-3.5 text-center">${est.toLocaleString("th-TH")}</td>
+            <td class="p-3.5 text-right font-bold text-cyan-300">฿${sum.toLocaleString("th-TH")}</td>
           </tr>
         `;
       }).join("");
     }
 
     function renderRecordsTable() {
-      const tbody = document.getElementById("recordsTableBody");
-      if (!tbody) return;
-      const q = (document.getElementById("searchInput")?.value || "").toLowerCase().trim();
-      const vFilter = (document.getElementById("filterVillage")?.value || "").trim();
-      const sFilter = (document.getElementById("filterStatus")?.value || "").trim();
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const vFilter = document.getElementById("filterVillage").value || "";
+      const sFilter = document.getElementById("filterStatus").value || "";
 
-      const list = (appData.records || []).filter(r => {
-        if (vFilter && String(r.villageNum) !== vFilter) return false;
-        if (sFilter && String(r.status) !== sFilter) return false;
-        if (!q) return true;
-        const hay = [r.regDate, r.binId, r.fullName, r.phone, r.houseNo, r.villageFull, r.customerType, r.amount, r.status]
-          .map(x => String(x || "").toLowerCase()).join(" ");
-        return hay.includes(q);
+      const filtered = appData.records.filter(r => {
+        const status = r.status || "ปกติ";
+        if (sFilter && status !== sFilter) return false;
+        if (vFilter) {
+          const vText = String(r.village || "");
+          if (!vText.includes(`หมู่ ${vFilter}`) && vText.trim() !== vFilter) return false;
+        }
+        if (q) {
+          const hay = `${r.regDate} ${r.binId} ${r.fullName} ${r.phone} ${r.houseNo} ${r.village} ${r.customerType} ${r.customerTypeDetail || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
       });
 
-      if (!list.length) {
-        tbody.innerHTML = '<tr><td colspan="8" class="p-6 text-center text-slate-400">ไม่พบข้อมูลที่ค้นหา</td></tr>';
+      const tbody = document.getElementById("recordsTableBody");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-400">ไม่พบข้อมูลที่ตรงกับเงื่อนไข</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = list.map(r => `
-        <tr class="hover:bg-slate-900/70 transition">
-          <td class="p-3.5 whitespace-nowrap text-slate-300">${escapeHtml(r.regDate)}</td>
-          <td class="p-3.5 whitespace-nowrap text-cyan-300">${escapeHtml(r.binId)}</td>
-          <td class="p-3.5 text-white font-medium">${escapeHtml(r.fullName)}</td>
-          <td class="p-3.5 whitespace-nowrap text-white">${escapeHtml(r.houseNo)}</td>
-          <td class="p-3.5 whitespace-nowrap text-slate-300">${escapeHtml(r.village)}</td>
-          <td class="p-3.5 whitespace-nowrap text-slate-300">${escapeHtml(r.customerType)}</td>
-          <td class="p-3.5 whitespace-nowrap text-right text-emerald-300 font-semibold">฿${Number(r.amount || 0).toLocaleString()}</td>
-          <td class="p-3.5 whitespace-nowrap text-center">
-            <span class="px-2.5 py-1 rounded-lg text-xs border ${r.status === "ยกเลิก" ? "bg-rose-500/20 text-rose-300 border-rose-500/30" : "bg-emerald-500/20 text-emerald-300 border-emerald-500/30"}">
-              ${escapeHtml(r.status)}
-            </span>
-          </td>
-        </tr>
-      `).join("");
-    }
-
-    function renderDashboardSummary() {
-      const records = appData.records || [];
-      const active = records.filter(r => r.status !== "ยกเลิก");
-      const households = active.filter(r => r.customerType === "ครัวเรือน").length;
-      const establishments = active.filter(r => r.customerType !== "ครัวเรือน").length;
-      const totalAmount = active.reduce((s, r) => s + (Number(r.amount) || 0), 0);
-      const sumCollect = active.reduce((s, r) => s + (Number(r.collectFee) || 0), 0);
-      const sumDisposal = active.reduce((s, r) => s + (Number(r.disposalFee) || 0), 0);
-      const sumDiscount = active.reduce((s, r) => s + (Number(r.discount) || 0), 0);
-
-      const editCount = (appData.logs || []).filter(l => String(l.actionType || "").includes("แก้ไข")).length;
-      const cancelCount = (appData.logs || []).filter(l => String(l.actionType || "").includes("ยกเลิก")).length;
-
-      document.getElementById("statTotalHouseholds").textContent = households.toLocaleString() + " ราย";
-      document.getElementById("statTotalEstablishments").textContent = establishments.toLocaleString() + " แห่ง";
-      document.getElementById("statTotalBinsAllTypes").textContent = active.length.toLocaleString() + " ใบ";
-      document.getElementById("statTotalActive").textContent = active.length.toLocaleString();
-      document.getElementById("statTotalAmount").textContent = "฿" + totalAmount.toLocaleString();
-      document.getElementById("sumCollectionFee").textContent = "฿" + sumCollect.toLocaleString();
-      document.getElementById("sumDisposalFee").textContent = "฿" + sumDisposal.toLocaleString();
-      document.getElementById("sumSortDiscount").textContent = "฿" + sumDiscount.toLocaleString();
-      document.getElementById("sumEditOnly").textContent = editCount.toLocaleString() + " ครั้ง";
-      document.getElementById("sumCancelOnly").textContent = cancelCount.toLocaleString() + " รายการ";
-
-      const tbody = document.getElementById("dashboardVillageSummaryBody");
-      const sumObj = appData.summary || {};
-      const keys = Object.keys(sumObj).sort((a, b) => Number(a) - Number(b));
-      if (tbody && keys.length) {
-        tbody.innerHTML = keys.map(k => {
-          const v = sumObj[k];
-          return `
-            <tr class="hover:bg-slate-900/70">
-              <td class="p-3.5 text-white">${escapeHtml(v.villageName || ("หมู่ " + k))}</td>
-              <td class="p-3.5 text-center font-bold text-emerald-300">${Number(v.totalActive || 0).toLocaleString()}</td>
-              <td class="p-3.5 text-center text-slate-300">${Number(v.households || 0).toLocaleString()}</td>
-              <td class="p-3.5 text-center text-cyan-300">${Number(v.establishments || 0).toLocaleString()}</td>
-              <td class="p-3.5 text-right font-semibold text-white">฿${Number(v.totalAmount || 0).toLocaleString()}</td>
-            </tr>
-          `;
-        }).join("");
-      }
+      tbody.innerHTML = filtered.map(r => {
+        const status = r.status || "ปกติ";
+        const badge = status === "ยกเลิก"
+          ? `<span class="px-2.5 py-1 rounded-full text-xs bg-rose-950 text-rose-300 border border-rose-700/60">ยกเลิก</span>`
+          : `<span class="px-2.5 py-1 rounded-full text-xs bg-emerald-950 text-emerald-300 border border-emerald-700/60">ปกติ</span>`;
+        const typeText = r.customerTypeDetail ? `${r.customerType} (${r.customerTypeDetail})` : (r.customerType || "-");
+        return `
+          <tr class="hover:bg-slate-900/60">
+            <td class="p-3.5 whitespace-nowrap">${escapeHtml(r.regDate)}</td>
+            <td class="p-3.5 whitespace-nowrap font-mono text-cyan-300">${escapeHtml(formatBinText(r.binId))}</td>
+            <td class="p-3.5 font-medium text-white">${escapeHtml(r.fullName)}</td>
+            <td class="p-3.5 whitespace-nowrap">${escapeHtml(formatExactText(r.houseNo))}</td>
+            <td class="p-3.5 whitespace-nowrap">${escapeHtml(r.village)}</td>
+            <td class="p-3.5">${escapeHtml(typeText)}</td>
+            <td class="p-3.5 text-right font-bold text-emerald-300 whitespace-nowrap">฿${(Number(r.amount) || 0).toLocaleString("th-TH")}</td>
+            <td class="p-3.5 text-center whitespace-nowrap">${badge}</td>
+          </tr>
+        `;
+      }).join("");
     }
 
     function renderAnalyticsCards() {
       const container = document.getElementById("analyticsVillageCards");
       if (!container) return;
-      const sumObj = appData.summary || {};
-      const keys = Object.keys(sumObj).sort((a, b) => Number(a) - Number(b));
-      container.innerHTML = keys.map(k => {
-        const v = sumObj[k];
+      const active = appData.records.filter(r => (r.status || "ปกติ") !== "ยกเลิก");
+      container.innerHTML = VILLAGES.map((v, idx) => {
+        const vNo = String(idx + 1);
+        const rows = active.filter(r => String(r.village || "").includes(v) || String(r.village || "").trim() === vNo);
+        const sum = rows.reduce((acc, r) => acc + (Number(r.amount) || 0), 0);
         return `
           <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 space-y-2">
-            <div class="font-bold text-white">${escapeHtml(v.villageName || ("หมู่ " + k))}</div>
-            <div class="text-xs text-slate-400">ผู้ใช้งานปกติ: <span class="text-emerald-300 font-bold">${Number(v.totalActive || 0).toLocaleString()}</span> รายการ</div>
-            <div class="text-xs text-slate-400">ยอดรวม: <span class="text-cyan-300 font-bold">฿${Number(v.totalAmount || 0).toLocaleString()}</span></div>
+            <div class="font-bold text-white">${escapeHtml(v)}</div>
+            <div class="flex justify-between text-xs text-slate-400">
+              <span>จำนวนรายการปกติ</span>
+              <span class="text-emerald-300 font-bold">${rows.length.toLocaleString("th-TH")} รายการ</span>
+            </div>
+            <div class="flex justify-between text-xs text-slate-400">
+              <span>ยอดรวมค่าบริการ</span>
+              <span class="text-cyan-300 font-bold">฿${sum.toLocaleString("th-TH")}</span>
+            </div>
           </div>
         `;
       }).join("");
+    }
+
+    function clearHistorySearch() {
+      const input = document.getElementById("historySearchInput");
+      if (input) input.value = "";
+      renderHistoryTable();
+    }
+
+    function renderHistoryTable() {
+      const searchInput = document.getElementById("historySearchInput");
+      const clearBtn = document.getElementById("clearHistorySearchBtn");
+      const actionFilter = document.getElementById("historyActionFilter");
+      const badge = document.getElementById("historyCountBadge");
+      const tbody = document.getElementById("historyTableBody");
+
+      const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+      const act = actionFilter ? actionFilter.value : "";
+      if (clearBtn) clearBtn.classList.toggle("hidden", !q);
+
+      const filtered = appData.logs.filter(l => {
+        if (act && String(l.action || "") !== act) return false;
+        if (q) {
+          const hay = `${l.timestamp || ""} ${l.action || ""} ${l.village || ""} ${l.binId || ""} ${l.houseNo || ""} ${l.fullName || ""} ${l.detail || ""} ${l.user || ""} ${l.cancelDate || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (badge) badge.textContent = `พบ ${filtered.length.toLocaleString("th-TH")} รายการ`;
+      if (!tbody) return;
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="10" class="p-6 text-center text-slate-400">ไม่พบประวัติการทำรายการ</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(l => `
+        <tr class="hover:bg-slate-900/60">
+          <td class="p-3.5 whitespace-nowrap text-xs text-slate-300">${escapeHtml(l.timestamp || "-")}</td>
+          <td class="p-3.5 whitespace-nowrap text-amber-300 font-semibold">${escapeHtml(l.action || "-")}</td>
+          <td class="p-3.5 whitespace-nowrap">${escapeHtml(l.village || "-")}</td>
+          <td class="p-3.5 whitespace-nowrap font-mono">${escapeHtml(formatBinText(l.binId))}</td>
+          <td class="p-3.5 whitespace-nowrap">${escapeHtml(formatExactText(l.houseNo))}</td>
+          <td class="p-3.5 font-medium text-white">${escapeHtml(l.fullName || "-")}</td>
+          <td class="p-3.5 text-xs text-slate-300">${escapeHtml(l.detail || "-")}</td>
+          <td class="p-3.5 whitespace-nowrap text-emerald-300">${escapeHtml(l.user || "-")}</td>
+          <td class="p-3.5 whitespace-nowrap text-xs text-rose-300">${escapeHtml(l.cancelDate || "-")}</td>
+          <td class="p-3.5 text-center text-xs text-slate-500">-</td>
+        </tr>
+      `).join("");
     }
 
     async function handleAddRecord(e) {
@@ -778,107 +822,40 @@
       const btn = document.getElementById("btnSubmit");
       if (btn) btn.disabled = true;
 
-      const typeSel = document.getElementById("customerTypeSelect")?.value || "ครัวเรือน";
-      const typeDetail = document.getElementById("customerTypeDetail")?.value.trim() || "";
-      const customerType = (typeSel !== "ครัวเรือน" && typeDetail) ? (typeSel + " (" + typeDetail + ")") : typeSel;
+      const payload = {
+        action: "create",
+        regDate: formatExactText(document.getElementById("regDate").value),
+        binId: formatBinText(document.getElementById("binId").value),
+        fullName: formatExactText(document.getElementById("fullName").value),
+        phone: formatExactText(document.getElementById("phone").value),
+        houseNo: formatExactText(document.getElementById("houseNo").value),
+        village: formatExactText(document.getElementById("village").value),
+        customerType: formatExactText(document.getElementById("customerTypeSelect").value),
+        customerTypeDetail: formatExactText(document.getElementById("customerTypeDetail").value),
+        collectionFee: Number(document.getElementById("collectionFee").value) || 0,
+        disposalFee: Number(document.getElementById("disposalFee").value) || 0,
+        sortDiscount: Number(document.getElementById("sortDiscount").value) || 0,
+        amount: Number(document.getElementById("amount").value) || 0,
+        user: sessionStorage.getItem("silaloy_role") || "Admin 1"
+      };
 
       try {
         await fetch(GAS_WEB_APP_URL, {
           method: "POST",
-          body: JSON.stringify({
-            action: "add",
-            regDate: document.getElementById("regDate").value.trim(),
-            binId: document.getElementById("binId").value.trim() || "-",
-            fullName: document.getElementById("fullName").value.trim(),
-            phone: document.getElementById("phone").value.trim() || "-",
-            houseNo: document.getElementById("houseNo").value.trim(),
-            village: document.getElementById("village").value,
-            customerType: customerType,
-            collectFee: document.getElementById("collectionFee").value || 0,
-            disposalFee: document.getElementById("disposalFee").value || 0,
-            discount: document.getElementById("sortDiscount").value || 0,
-            amount: document.getElementById("amount").value || 0,
-            status: "ปกติ",
-            adminRole: sessionStorage.getItem("silaloy_role") || "Admin 1"
-          })
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
         });
         document.getElementById("addForm").reset();
-        toggleCustomTypeInput();
-        await loadData(true);
-        alert("บันทึกข้อมูลเรียบร้อยแล้ว");
+        toggleCustomTypeInput("add");
+        setTimeout(() => loadData(true), 800);
       } catch (err) {
+        console.error(err);
         alert("เกิดข้อผิดพลาดในการบันทึกข้อมูล");
       } finally {
         if (btn) btn.disabled = false;
       }
     }
-
-    async function loadData(showLoading = false) {
-      const loadingBar = document.getElementById("loadingBar");
-      const statusText = document.getElementById("connectionStatusText");
-      if (showLoading && loadingBar) loadingBar.classList.remove("hidden");
-
-      try {
-        const res = await fetch(GAS_WEB_APP_URL, { cache: "no-store" });
-        const json = await res.json();
-        if (json.status === "success") {
-          appData.records = json.data || [];
-          appData.summary = json.summary || {};
-          appData.logs = json.logs || [];
-          if (statusText) statusText.textContent = "ONLINE • SYNCED";
-          renderDashboardSummary();
-          renderRecordsTable();
-          renderAnalyticsCards();
-          renderHistoryTable();
-        }
-      } catch (err) {
-        console.error(err);
-        if (statusText) statusText.textContent = "SYNC ERROR";
-      } finally {
-        if (loadingBar) loadingBar.classList.add("hidden");
-      }
-    }
-
-    async function deleteLogItem(rowNumber, timestamp, fullName) {
-      if (!confirm("ยืนยันการลบรายการประวัตินี้ใช่หรือไม่?")) return;
-      try {
-        await fetch(GAS_WEB_APP_URL, {
-          method: "POST",
-          body: JSON.stringify({
-            action: "deleteLog",
-            rowNumber: rowNumber,
-            timestamp: timestamp,
-            fullName: fullName
-          })
-        });
-        await loadData(true);
-      } catch (err) {
-        alert("เกิดข้อผิดพลาดในการลบประวัติ");
-      }
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    function escapeJs(str) {
-      return String(str ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-    }
-
-    window.addEventListener("DOMContentLoaded", () => {
-      const savedRole = sessionStorage.getItem("silaloy_role");
-      if (savedRole) {
-        document.getElementById("loginOverlay").classList.add("hidden");
-        document.getElementById("mainAppContent").classList.remove("hidden");
-        document.getElementById("currentRoleDisplay").textContent = savedRole;
-        loadData(true);
-      }
-    });
   </script>
 </body>
 </html>
