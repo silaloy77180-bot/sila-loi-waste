@@ -509,6 +509,7 @@
                     <th class="p-3.5 font-semibold">วันลงทะเบียน</th>
                     <th class="p-3.5 font-semibold">เลขถัง</th>
                     <th class="p-3.5 font-semibold">ชื่อ - นามสกุล</th>
+                    <th class="p-3.5 font-semibold">เบอร์โทร</th>
                     <th class="p-3.5 font-semibold">บ้านเลขที่</th>
                     <th class="p-3.5 font-semibold">หมู่ที่</th>
                     <th class="p-3.5 font-semibold">ประเภท</th>
@@ -521,7 +522,7 @@
                   </tr>
                 </thead>
                 <tbody id="recordsTableBody" class="divide-y divide-slate-800 text-sm">
-                  <tr><td colspan="13" class="p-6 text-center text-slate-400">กำลังโหลดข้อมูล...</td></tr>
+                  <tr><td colspan="14" class="p-6 text-center text-slate-400">กำลังโหลดข้อมูล...</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1296,6 +1297,7 @@
                 <th class="p-2.5 text-center w-12">#</th>
                 <th class="p-2.5">เลขถัง</th>
                 <th class="p-2.5">ชื่อ - นามสกุล</th>
+                <th class="p-2.5">เบอร์โทร</th>
                 <th class="p-2.5">บ้านเลขที่</th>
                 <th class="p-2.5">หมู่ที่</th>
                 <th class="p-2.5 text-right">ค่าเก็บขน</th>
@@ -1310,6 +1312,7 @@
                   <td class="p-2.5 text-center text-slate-400">${i + 1}</td>
                   <td class="p-2.5 font-mono text-cyan-300">${escapeHtml(formatBinText(r.binId))}</td>
                   <td class="p-2.5 text-white font-medium">${escapeHtml(r.fullName)}</td>
+                  <td class="p-2.5">${escapeHtml(r.phone || "-")}</td>
                   <td class="p-2.5">${escapeHtml(r.houseNo)}</td>
                   <td class="p-2.5">${escapeHtml(r.villageFull || r.village)}</td>
                   <td class="p-2.5 text-right">฿${parseFeeNum(r.collectFee).toLocaleString("th-TH")}</td>
@@ -1353,7 +1356,7 @@
 
       const tbody = document.getElementById("recordsTableBody");
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="13" class="p-6 text-center text-slate-400">ไม่พบข้อมูลที่ตรงกับเงื่อนไข</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="14" class="p-6 text-center text-slate-400">ไม่พบข้อมูลที่ตรงกับเงื่อนไข</td></tr>`;
         return;
       }
 
@@ -1369,6 +1372,7 @@
             <td class="p-3.5 whitespace-nowrap">${escapeHtml(r.regDate)}</td>
             <td class="p-3.5 whitespace-nowrap font-mono text-cyan-300">${escapeHtml(formatBinText(r.binId))}</td>
             <td class="p-3.5 font-medium text-white">${escapeHtml(r.fullName)}</td>
+            <td class="p-3.5 whitespace-nowrap">${escapeHtml(r.phone || "-")}</td>
             <td class="p-3.5 whitespace-nowrap">${escapeHtml(formatExactText(r.houseNo))}</td>
             <td class="p-3.5 whitespace-nowrap">${escapeHtml(r.villageFull || r.village)}</td>
             <td class="p-3.5">${escapeHtml(r.customerType)}</td>
@@ -1506,7 +1510,6 @@
     async function deleteRecord(encodedKey) {
       const target = findRecordByKey(encodedKey);
       if (!target) return;
-
       if (!confirm(`ยืนยันการลบรายการของ "${target.fullName || "-"}" บ้านเลขที่ "${formatExactText(target.houseNo) || "-"}"?`)) {
         return;
       }
