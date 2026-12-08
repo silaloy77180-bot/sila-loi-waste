@@ -505,23 +505,23 @@
               <table class="w-full text-left border-collapse">
                 <thead>
                   <tr class="bg-slate-900 text-slate-300 text-xs uppercase tracking-wider border-b border-slate-800">
-                    <th class="p-3.5 font-semibold text-center w-14">ลำดับ</th>
-                    <th class="p-3.5 font-semibold">วันลงทะเบียน</th>
-                    <th class="p-3.5 font-semibold">เลขถัง</th>
-                    <th class="p-3.5 font-semibold">ชื่อ - นามสกุล</th>
-                    <th class="p-3.5 font-semibold">เบอร์โทร</th>
-                    <th class="p-3.5 font-semibold">บ้านเลขที่</th>
-                    <th class="p-3.5 font-semibold">หมู่ที่</th>
-                    <th class="p-3.5 font-semibold">ประเภท</th>
-                    <th class="p-3.5 font-semibold text-right">ค่าเก็บขน</th>
-                    <th class="p-3.5 font-semibold text-right">ค่ากำจัด</th>
-                    <th class="p-3.5 font-semibold text-right">ส่วนลด</th>
-                    <th class="p-3.5 font-semibold text-right">รวมทั้งสิ้น</th>
-                    <th class="p-3.5 font-semibold text-center">สถานะ</th>
-                    <th class="p-3.5 font-semibold text-center">จัดการ</th>
+                    <th class="px-2 py-2.5 font-semibold text-center w-11">ลำดับ</th>
+                    <th class="px-2 py-2.5 font-semibold">วันลงทะเบียน</th>
+                    <th class="px-2 py-2.5 font-semibold">เลขถัง</th>
+                    <th class="px-2 py-2.5 font-semibold">ชื่อ - นามสกุล</th>
+                    <th class="px-2 py-2.5 font-semibold">เบอร์โทร</th>
+                    <th class="px-2 py-2.5 font-semibold">บ้านเลขที่</th>
+                    <th class="px-2 py-2.5 font-semibold">หมู่ที่</th>
+                    <th class="px-2 py-2.5 font-semibold">ประเภท</th>
+                    <th class="px-2 py-2.5 font-semibold text-right">ค่าเก็บขน</th>
+                    <th class="px-2 py-2.5 font-semibold text-right">ค่ากำจัด</th>
+                    <th class="px-2 py-2.5 font-semibold text-right">ส่วนลด</th>
+                    <th class="px-2 py-2.5 font-semibold text-right">รวมทั้งสิ้น</th>
+                    <th class="px-2 py-2.5 font-semibold text-center">สถานะ</th>
+                    <th class="px-2 py-2.5 font-semibold text-center">จัดการ</th>
                   </tr>
                 </thead>
-                <tbody id="recordsTableBody" class="divide-y divide-slate-800 text-sm">
+                <tbody id="recordsTableBody" class="divide-y divide-slate-800 text-xs">
                   <tr><td colspan="14" class="p-6 text-center text-slate-400">กำลังโหลดข้อมูล...</td></tr>
                 </tbody>
               </table>
@@ -1363,33 +1363,33 @@
       tbody.innerHTML = filtered.map((r, idx) => {
         const recordKey = encodeURIComponent(String(r.id || `${r.sheetName}_${r.rowNumber}_${idx}`));
         const badge = r.status === "ยกเลิก"
-          ? `<span class="px-2.5 py-1 rounded-full text-xs bg-rose-950 text-rose-300 border border-rose-700/60">ยกเลิก</span>`
-          : `<span class="px-2.5 py-1 rounded-full text-xs bg-emerald-950 text-emerald-300 border border-emerald-700/60">ปกติ</span>`;
+          ? `<span class="px-2 py-0.5 rounded-full text-[11px] bg-rose-950 text-rose-300 border border-rose-700/60">ยกเลิก</span>`
+          : `<span class="px-2 py-0.5 rounded-full text-[11px] bg-emerald-950 text-emerald-300 border border-emerald-700/60">ปกติ</span>`;
 
         return `
           <tr class="hover:bg-slate-900/60">
-            <td class="p-3.5 text-center text-slate-400 font-mono text-xs">${idx + 1}</td>
-            <td class="p-3.5 whitespace-nowrap">${escapeHtml(r.regDate)}</td>
-            <td class="p-3.5 whitespace-nowrap font-mono text-cyan-300">${escapeHtml(formatBinText(r.binId))}</td>
-            <td class="p-3.5 font-medium text-white">${escapeHtml(r.fullName)}</td>
-            <td class="p-3.5 whitespace-nowrap">${escapeHtml(r.phone || "-")}</td>
-            <td class="p-3.5 whitespace-nowrap">${escapeHtml(formatExactText(r.houseNo))}</td>
-            <td class="p-3.5 whitespace-nowrap">${escapeHtml(r.villageFull || r.village)}</td>
-            <td class="p-3.5">${escapeHtml(r.customerType)}</td>
-            <td class="p-3.5 text-right whitespace-nowrap">฿${parseFeeNum(r.collectFee).toLocaleString("th-TH")}</td>
-            <td class="p-3.5 text-right text-amber-300 whitespace-nowrap">฿${parseFeeNum(r.disposalFee).toLocaleString("th-TH")}</td>
-            <td class="p-3.5 text-right text-lime-300 whitespace-nowrap">฿${parseFeeNum(r.discount).toLocaleString("th-TH")}</td>
-            <td class="p-3.5 text-right font-bold text-emerald-300 whitespace-nowrap">฿${parseFeeNum(r.amount).toLocaleString("th-TH")}</td>
-            <td class="p-3.5 text-center whitespace-nowrap">${badge}</td>
-            <td class="p-3.5 text-center whitespace-nowrap">
-              <div class="inline-flex items-center gap-1.5">
-                <button type="button" onclick="openEditModal('${recordKey}')" class="px-2.5 py-1 rounded-lg text-xs bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 cursor-pointer">
+            <td class="px-2 py-2.5 text-center text-slate-400 font-mono">${idx + 1}</td>
+            <td class="px-2 py-2.5 whitespace-nowrap">${escapeHtml(r.regDate)}</td>
+            <td class="px-2 py-2.5 whitespace-nowrap font-mono text-cyan-300">${escapeHtml(formatBinText(r.binId))}</td>
+            <td class="px-2 py-2.5 font-medium text-white">${escapeHtml(r.fullName)}</td>
+            <td class="px-2 py-2.5 whitespace-nowrap">${escapeHtml(r.phone || "-")}</td>
+            <td class="px-2 py-2.5 whitespace-nowrap">${escapeHtml(formatExactText(r.houseNo))}</td>
+            <td class="px-2 py-2.5 whitespace-nowrap">${escapeHtml(r.villageFull || r.village)}</td>
+            <td class="px-2 py-2.5">${escapeHtml(r.customerType)}</td>
+            <td class="px-2 py-2.5 text-right whitespace-nowrap">฿${parseFeeNum(r.collectFee).toLocaleString("th-TH")}</td>
+            <td class="px-2 py-2.5 text-right text-amber-300 whitespace-nowrap">฿${parseFeeNum(r.disposalFee).toLocaleString("th-TH")}</td>
+            <td class="px-2 py-2.5 text-right text-lime-300 whitespace-nowrap">฿${parseFeeNum(r.discount).toLocaleString("th-TH")}</td>
+            <td class="px-2 py-2.5 text-right font-bold text-emerald-300 whitespace-nowrap">฿${parseFeeNum(r.amount).toLocaleString("th-TH")}</td>
+            <td class="px-2 py-2.5 text-center whitespace-nowrap">${badge}</td>
+            <td class="px-2 py-2.5 text-center whitespace-nowrap">
+              <div class="inline-flex items-center gap-1">
+                <button type="button" onclick="openEditModal('${recordKey}')" class="px-2 py-1 rounded-lg text-[11px] bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 cursor-pointer">
                   แก้ไข
                 </button>
-                <button type="button" onclick="cancelRecord('${recordKey}')" class="px-2.5 py-1 rounded-lg text-xs bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 border border-orange-500/40 cursor-pointer">
+                <button type="button" onclick="cancelRecord('${recordKey}')" class="px-2 py-1 rounded-lg text-[11px] bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 border border-orange-500/40 cursor-pointer">
                   ยกเลิก
                 </button>
-                <button type="button" onclick="deleteRecord('${recordKey}')" class="px-2.5 py-1 rounded-lg text-xs bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 cursor-pointer">
+                <button type="button" onclick="deleteRecord('${recordKey}')" class="px-2 py-1 rounded-lg text-[11px] bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 cursor-pointer">
                   ลบรายการ
                 </button>
               </div>
